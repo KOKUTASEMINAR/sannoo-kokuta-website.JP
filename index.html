@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KOKUTASEMINAR</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div class="opening" id="opening">
+
+  <svg
+    class="op-svg"
+    viewBox="0 0 1400 300"
+  >
+
+    <text
+      x="50%"
+      y="50%"
+      dominant-baseline="middle"
+      text-anchor="middle"
+    >
+      KOKUTASEMINAR
+    </text>
+
+  </svg>
+
+</div>
+
+<!-- 背景 -->
+<div class="bg active"id="bg1" style="background-image:url('img/bg1.png')"></div>
+<div class="bg" id="bg2"></div>
+
+<!-- ナビ -->
+<div class="nav" id="nav">
+
+  <a class="logo" href="./index.html">
+    KOKUTA
+  </a>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    ☰
+  </div>
+
+  <div class="menu" id="menu">
+
+    <a href="./information/">
+      INFORMATION
+    </a>
+
+    <a href="./about/">
+      ABOUT
+    </a>
+
+    <a href="./contact/">
+      CONTACT
+    </a>
+
+  </div>
+
+</div>
+
+<!-- セクション -->
+<section
+  class="section"
+  data-bg="img/bg1.png"
+>
+  <h1>TOP</h1>
+</section>
+
+<section
+  class="section"
+  data-bg="img/bg2.png"
+>
+  <h1>ABOUT</h1>
+</section>
+
+<section
+  class="section"
+  data-bg="img/bg3.png"
+>
+  <h1>CONTACT</h1>
+</section>
+
+<!-- チェーン -->
+<div class="chain-wrap"></div>
+
+<!-- 碇 -->
+<div
+  class="anchor-wrap"
+  id="anchorWrap"
+>
+
+  <img
+    src="img/ikari.png"
+    alt=""
+    class="anchor-img"
+  >
+
+</div>
+
+<!-- JS -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

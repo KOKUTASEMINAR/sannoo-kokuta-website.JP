@@ -1,0 +1,328 @@
+html, body{
+  margin:0;
+  padding:0;
+  background:#000;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* =========================
+   背景
+========================= */
+.bg{
+  position:fixed;
+  inset:0;
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+
+  opacity:0;
+  transform:scale(1.05);
+  
+  transition:opacity 1.2s ease, transform 1.8s ease;
+
+  z-index:0;
+  background-color:#000;
+}
+
+.bg.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:1;
+}
+
+/* =========================
+   ナビ
+========================= */
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+
+  width:100%;
+  height:60px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:0 40px;
+  box-sizing:border-box;
+
+  z-index:10000;
+
+  background:rgba(0,0,0,0.2);
+  backdrop-filter:blur(8px);
+
+  transition:0.4s;
+}
+
+.nav.scrolled{
+  background:rgba(0,0,0,0.7);
+}
+
+.logo{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:30px;
+}
+
+.menu{
+  display:flex;
+  gap:25px;
+}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:30px;
+}
+
+.hamburger{
+  display:none;
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+}
+
+/* =========================
+   セクション
+========================= */
+.section{
+  height:100vh;
+
+  display:flex;
+  justify-content:flex-start;
+  align-items:flex-start;
+
+  padding:0 70px;
+  box-sizing:border-box;
+
+  position:relative;
+  z-index:2;
+}
+
+.section h1{
+  margin-top:15vh;
+
+  font-size:clamp(40px, 3vw, 60px);
+
+  color:#fff;
+  font-weight:700;
+  letter-spacing:2px;
+
+  opacity:0;
+  transform:translateY(60px);
+
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+.section.active h1{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================
+   鎖（JS連動前提）
+========================= */
+.chain-wrap{
+  position:fixed;
+  top:0px;
+  right:30px;
+
+  width:30px;
+  height:150px;
+
+  z-index:9998;
+
+  pointer-events:none;
+
+  background-image:url("../img/kusari.png");
+  background-repeat:repeat-y;
+  background-size:100% auto;
+  background-position:top center;
+
+  filter:drop-shadow(0 0 10px rgba(0,0,0,0.4));
+}
+
+/* =========================
+   碇（JS完全制御）
+========================= */
+.anchor-wrap{
+  position:fixed;
+  top:50px;
+  right:13px;
+
+  z-index:9999;
+
+  cursor:pointer;
+}
+
+.anchor-img{
+  width:60px;
+  height:auto;
+
+  display:block;
+  user-select:none;
+  pointer-events:none;
+
+  filter:drop-shadow(0 10px 25px rgba(0,0,0,0.45));
+}
+
+/* =========================
+   スマホ
+========================= */
+@media (max-width:768px){
+
+  .hamburger{ display:block; }
+
+  .menu{
+    display:none;
+    position:absolute;
+    top:60px;
+    right:20px;
+
+    flex-direction:column;
+
+    background:rgba(0,0,0,0.9);
+    padding:15px;
+    border-radius:10px;
+  }
+
+  .menu.active{ display:flex; }
+
+  .menu a{ font-size:20px; }
+
+  .logo{ font-size:24px; }
+
+  .section{ padding:0 20px; }
+
+  .section h1{
+    font-size:clamp(32px, 10vw, 60px);
+  }
+
+  .anchor-img{ width:54px; }
+
+  .chain-wrap{
+    width:30px;
+    right:26.6px;
+  }
+}
+
+/* =========================
+   OPENING
+========================= */
+.opening{
+  position:fixed;
+  inset:0;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #9adfff,
+      #4da9d6
+    );
+
+  z-index:20000;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow:hidden;
+}
+
+/* SVG */
+.op-svg{
+  width:90%;
+  max-width:1400px;
+}
+
+/* 文字 */
+.op-svg text{
+
+  fill:none;
+
+  stroke:#ffffff;
+
+  stroke-width:2;
+
+  font-size:120px;
+
+  font-weight:700;
+
+  letter-spacing:10px;
+
+  font-family:sans-serif;
+
+  stroke-dasharray:3000;
+  stroke-dashoffset:3000;
+
+  animation:
+    drawText 4s ease forwards,
+    waveOut 2s ease forwards 4.2s;
+
+  filter:
+    drop-shadow(
+      0 0 8px rgba(255,255,255,0.5)
+    );
+}
+
+/* 描画 */
+@keyframes drawText{
+
+  0%{
+    stroke-dashoffset:3000;
+    opacity:0;
+  }
+
+  10%{
+    opacity:1;
+  }
+
+  100%{
+    stroke-dashoffset:0;
+    opacity:1;
+  }
+}
+
+/* 波みたいに下へ */
+@keyframes waveOut{
+
+  0%{
+    transform:
+      translateY(0)
+      skewX(0deg);
+
+    opacity:1;
+
+    filter:blur(0);
+  }
+
+  100%{
+    transform:
+      translateY(180px)
+      skewX(18deg);
+
+    opacity:0;
+
+    filter:blur(10px);
+  }
+}
+
+/* OP消える */
+.opening.hide{
+  animation:
+    opHide 1s ease forwards;
+}
+
+@keyframes opHide{
+
+  to{
+    opacity:0;
+    visibility:hidden;
+  }
+}
