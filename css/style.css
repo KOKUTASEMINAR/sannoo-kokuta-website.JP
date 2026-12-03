@@ -148,7 +148,7 @@ html, body{
   left:70px;
 
   /* 紹介文の横幅 */
-  width:800px;
+  width:1000px;
   max-width:calc(100% - 140px);
 }
 
