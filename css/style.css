@@ -334,7 +334,7 @@ border-radius:12px;
 
   animation:
     drawText 2.5s ease forwards,
-    waveOut 2s ease forwards 1s;
+    waveOut 2s ease forwards 2s;
 
   filter:
     drop-shadow(
@@ -387,7 +387,7 @@ border-radius:12px;
 /* OP消える */
 .opening.hide{
   animation:
-    opHide 1s ease forwards;
+    opHide 0.3s ease forwards;
 }
 
 @keyframes opHide{
