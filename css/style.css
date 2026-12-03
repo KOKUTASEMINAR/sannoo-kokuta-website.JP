@@ -2,391 +2,423 @@
 /* =========================
    基本設定
 ========================= */
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100%;
-  background: #000;
-  color: #fff;
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-  font-family: sans-serif;
+html, body{
+  margin:0;
+  padding:0;
+  background:#000;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
 }
-
-* {
-  box-sizing: border-box;
-}
-
 
 /* =========================
    背景
 ========================= */
-.bg {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 1.2s ease, transform 1.5s ease;
-  z-index: 0;
+.bg{
+  position:fixed;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  opacity:0;
+  transform:scale(1.05);
+  transition:opacity 1.2s ease, transform 1.8s ease;
+  z-index:0;
+  background-color:#000;
 }
 
-.bg.active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 1;
+.bg.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:1;
 }
-
 
 /* =========================
-   ナビゲーション
+   ナビ
 ========================= */
-.nav {
-  position: fixed;
-  top: 60px;
-  left: 0;
-  width: 100%;
-  height: 70px;
-  padding: 0 70px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 10000;
-  background: rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(10px);
-  transition: background 0.4s ease;
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 40px;
+  box-sizing:border-box;
+  z-index:10000;
+  background:rgba(0,0,0,0.2);
+  backdrop-filter:blur(8px);
+  transition:0.4s;
 }
 
-.nav.scrolled {
-  background: rgba(0, 0, 0, 0.65);
+.nav.scrolled{
+  background:rgba(0,0,0,0.7);
 }
 
-.logo {
-  color: #fff;
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 2px;
+.logo{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:30px;
 }
 
-.menu {
-  display: flex;
-  align-items: center;
-  gap: 40px;
+.menu{
+  display:flex;
+  gap:25px;
 }
 
-.menu a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 14px;
-  letter-spacing: 2px;
-  transition: opacity 0.3s ease;
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:30px;
 }
 
-.menu a:hover {
-  opacity: 0.6;
+.hamburger{
+  display:none;
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
 }
-
 
 /* =========================
-   ハンバーガーメニュー
+   セクション
 ========================= */
-.hamburger {
-  display: none;
-  width: 35px;
-  cursor: pointer;
+.section{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:center;
+  padding:15vh 70px 40px;
+  box-sizing:border-box;
+  position:relative;
+  z-index:2;
 }
-
-.hamburger span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  margin: 7px 0;
-  background: #fff;
-}
-
 
 /* =========================
-   セクション共通
-========================= */
-.section {
-  position: relative;
-  z-index: 2;
-  min-height: 100vh;
-  width: 100%;
-  padding: 15vh 70px 40px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-
-
-/* =========================
-   TOP見出し
-========================= */
-.top-title {
-  width: 100%;
-  margin-bottom: 25px;
-}
-
-.top-title h1 {
-  margin: 0;
-  font-size: clamp(40px, 3vw, 60px);
-  color: #fff;
-  font-weight: 700;
-  letter-spacing: 2px;
-
-  opacity: 0;
-  transform: translateY(60px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-
-/* =========================
-   TOP紹介文
-========================= */
-.top-text {
-  width: 100%;
-  max-width: 1000px;
-  margin-left: 0;
-}
-
-.top-text p {
-  margin: 0 0 20px;
-  color: #fff;
-  font-size: 18px;
-  line-height: 2;
-
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-
-/* =========================
+   通常の見出し
    ABOUT・CONTACTなど
 ========================= */
-.section h1 {
-  margin: 0 0 25px;
-  font-size: clamp(40px, 3vw, 60px);
-  color: #fff;
-  font-weight: 700;
-  letter-spacing: 2px;
-
-  opacity: 0;
-  transform: translateY(60px);
-  transition: opacity 1s ease, transform 1s ease;
+.section h1{
+  order:1;
+  width:100%;
+  max-width:800px;
+  box-sizing:border-box;
+  margin:0 0 25px;
+  font-size:clamp(40px, 3vw, 60px);
+  color:#fff;
+  font-weight:700;
+  letter-spacing:2px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:opacity 1s ease, transform 1s ease;
 }
 
-.section p {
-  max-width: 800px;
-  margin: 0 0 20px;
-  color: #fff;
-  font-size: 18px;
-  line-height: 2;
-
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1s ease, transform 1s ease;
+/* =========================
+   通常の文章
+   ABOUT・CONTACTなど
+========================= */
+.section p{
+  order:2;
+  width:100%;
+  max-width:800px;
+  box-sizing:border-box;
+  margin:0 0 20px;
+  color:#fff;
+  font-size:18px;
+  line-height:2;
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 1s ease, transform 1s ease;
 }
-
 
 /* =========================
    表示アニメーション
 ========================= */
 .section.active h1,
-.section.active p,
-.section.active .top-title h1,
-.section.active .top-text p {
-  opacity: 1;
-  transform: translateY(0);
+.section.active p{
+  opacity:1;
+  transform:translateY(0);
 }
 
+/* =========================
+   TOP専用レイアウト
+========================= */
+
+/* TOP見出しのまとまり */
+.top-title{
+  width:100%;
+  max-width:800px;
+  margin-bottom:25px;
+}
+
+/* TOP見出し */
+.top-title h1{
+  width:100%;
+  margin:0;
+  font-size:clamp(40px, 3vw, 60px);
+  color:#fff;
+  font-weight:700;
+  letter-spacing:2px;
+  opacity:0;
+  transform:translateY(60px);
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+/* 紹介文のまとまり */
+.top-text{
+  width:100%;
+  max-width:1000px;
+  margin-left:0;
+  margin-top:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* 紹介文 */
+.top-text p{
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+  margin:0 0 20px;
+  color:#fff;
+  font-size:18px;
+  line-height:2;
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+/* TOP専用アニメーション */
+.section.active .top-title h1,
+.section.active .top-text p{
+  opacity:1;
+  transform:translateY(0);
+}
 
 /* =========================
    鎖
 ========================= */
-.chain-wrap {
-  position: fixed;
-  top: 0;
-  right: 50px;
-  width: 30px;
-  height: 100vh;
-  background-image: url("../img/kusari.png");
-  background-repeat: repeat-y;
-  background-position: center top;
-  background-size: contain;
-  z-index: 9998;
-  pointer-events: none;
+.chain-wrap{
+  position:fixed;
+  top:0px;
+  right:30px;
+  width:30px;
+  height:150px;
+  z-index:9998;
+  pointer-events:none;
+  background-image:url("../img/kusari.png");
+  background-repeat:repeat-y;
+  background-size:100% auto;
+  background-position:top center;
+  filter:drop-shadow(0 0 10px rgba(0,0,0,0.4));
 }
-
 
 /* =========================
-   錨
+   碇
 ========================= */
-.anchor-wrap {
-  position: fixed;
-  top: 50px;
-  right: 13px;
-  width: 60px;
-  z-index: 9999;
-  cursor: pointer;
+.anchor-wrap{
+  position:fixed;
+  top:50px;
+  right:13px;
+  z-index:9999;
+  cursor:pointer;
 }
 
-.anchor-wrap img {
-  display: block;
-  width: 100%;
-  height: auto;
+.anchor-img{
+  width:60px;
+  height:auto;
+  display:block;
+  user-select:none;
+  pointer-events:none;
+  filter:drop-shadow(0 10px 25px rgba(0,0,0,0.45));
 }
-
 
 /* =========================
-   オープニング
+   スマホ
 ========================= */
-.opening {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #071b2d, #000);
-  z-index: 20000;
-  transition: opacity 1s ease, visibility 1s ease;
-}
+@media (max-width:768px){
 
-.opening.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.opening svg {
-  width: 80%;
-  max-width: 900px;
-  overflow: visible;
-}
-
-.opening text {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.5;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: drawText 4s ease forwards;
-}
-
-@keyframes drawText {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.opening.waveOut {
-  animation: waveOut 1.5s ease forwards;
-}
-
-@keyframes waveOut {
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-
-/* =========================
-   スマートフォン
-========================= */
-@media screen and (max-width: 768px) {
-
-  /* ナビ */
-  .nav {
-    top: 20px;
-    height: 60px;
-    padding: 0 20px;
+  .hamburger{
+    display:block;
   }
 
-  .logo {
-    font-size: 20px;
+  .menu{
+    display:none;
+    position:absolute;
+    top:60px;
+    right:20px;
+    flex-direction:column;
+    background:rgba(0,0,0,0.9);
+    padding:15px;
+    border-radius:10px;
   }
 
-  /* ハンバーガー */
-  .hamburger {
-    display: block;
-    position: relative;
-    z-index: 10002;
+  .menu.active{
+    display:flex;
   }
 
-  /* メニュー */
-  .menu {
-    display: none;
-    position: absolute;
-    top: 60px;
-    right: 20px;
-    width: 200px;
-    padding: 25px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 25px;
-    background: rgba(0, 0, 0, 0.9);
+  .menu a{
+    font-size:20px;
   }
 
-  .menu.active {
-    display: flex;
+  .logo{
+    font-size:24px;
   }
 
   /* セクション */
-  .section {
-    padding: 15vh 20px 40px;
+  .section{
+    min-height:100vh;
+    align-items:center;
+    padding:15vh 20px 40px;
+  }
+
+  /* 通常の見出し */
+  .section h1{
+    width:100%;
+    max-width:800px;
+    margin:0 0 20px;
+    font-size:clamp(32px, 10vw, 60px);
+  }
+
+  /* 通常の文章 */
+  .section p{
+    width:100%;
+    max-width:800px;
+    margin:0 0 18px;
+    font-size:15px;
+    line-height:1.8;
   }
 
   /* TOP見出し */
-  .top-title {
-    margin-bottom: 20px;
+  .top-title{
+    width:100%;
+    max-width:800px;
+    margin-bottom:20px;
   }
 
-  .top-title h1 {
-    font-size: clamp(32px, 10vw, 60px);
+  .top-title h1{
+    font-size:clamp(32px, 10vw, 60px);
   }
 
   /* TOP紹介文 */
-  .top-text {
-    width: 100%;
-    max-width: 100%;
+  .top-text{
+    width:100%;
+    max-width:100%;
+    margin-left:0;
+    margin-top:0;
   }
 
-  .top-text p {
-    font-size: 15px;
-    line-height: 1.8;
+  .top-text p{
+    width:100%;
+    max-width:none;
+    margin:0 0 18px;
+    font-size:15px;
+    line-height:1.8;
   }
 
-  /* その他の見出し */
-  .section h1 {
-    font-size: clamp(32px, 10vw, 60px);
+  .anchor-img{
+    width:54px;
   }
 
-  /* その他の文章 */
-  .section p {
-    font-size: 15px;
-    line-height: 1.8;
+  .chain-wrap{
+    width:30px;
+    right:26.6px;
+  }
+}
+
+/* =========================
+   OPENING
+========================= */
+.opening{
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(
+      to bottom,
+      #9adfff,
+      #4da9d6
+    );
+  z-index:20000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* SVG */
+.op-svg{
+  width:90%;
+  max-width:1400px;
+}
+
+/* 文字 */
+.op-svg text{
+  fill:none;
+  stroke:#ffffff;
+  stroke-width:2;
+  font-size:120px;
+  font-weight:700;
+  letter-spacing:10px;
+  font-family:sans-serif;
+  stroke-dasharray:3000;
+  stroke-dashoffset:3000;
+  animation:
+    drawText 4s ease forwards,
+    waveOut 2s ease forwards 4.2s;
+  filter:
+    drop-shadow(
+      0 0 8px rgba(255,255,255,0.5)
+    );
+}
+
+/* 描画 */
+@keyframes drawText{
+  0%{
+    stroke-dashoffset:3000;
+    opacity:0;
   }
 
-  /* 錨・鎖 */
-  .anchor-wrap {
-    top: 45px;
-    right: 10px;
-    width: 45px;
+  10%{
+    opacity:1;
   }
 
-  .chain-wrap {
-    right: 35px;
-    width: 20px;
+  100%{
+    stroke-dashoffset:0;
+    opacity:1;
+  }
+}
+
+/* 波みたいに下へ */
+@keyframes waveOut{
+  0%{
+    transform:
+      translateY(0)
+      skewX(0deg);
+    opacity:1;
+    filter:blur(0);
+  }
+
+  100%{
+    transform:
+      translateY(180px)
+      skewX(18deg);
+    opacity:0;
+    filter:blur(10px);
+  }
+}
+
+/* OP消える */
+.opening.hide{
+  animation:
+    opHide 1s ease forwards;
+}
+
+@keyframes opHide{
+  to{
+    opacity:0;
+    visibility:hidden;
   }
 }
