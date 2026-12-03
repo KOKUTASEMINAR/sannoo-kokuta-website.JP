@@ -387,7 +387,7 @@ border-radius:12px;
 /* OP消える */
 .opening.hide{
   animation:
-    opHide 0.4s ease forwards;
+    opHide 0.6s ease forwards;
 }
 
 @keyframes opHide{
