@@ -87,7 +87,7 @@ html, body{
   display:flex;
   flex-direction:column;
   justify-content:flex-start;
-  align-items:flex-start;
+  align-items:center;
   padding:15vh 70px 40px;
   box-sizing:border-box;
   position:relative;
@@ -97,6 +97,9 @@ html, body{
 /* 見出し */
 .section h1{
   order:1;
+  width:100%;
+  max-width:800px;
+  box-sizing:border-box;
   margin:0 0 25px;
   font-size:clamp(40px, 3vw, 60px);
   color:#fff;
@@ -110,7 +113,9 @@ html, body{
 /* 文章 */
 .section p{
   order:2;
+  width:100%;
   max-width:800px;
+  box-sizing:border-box;
   margin:0 0 20px;
   color:#fff;
   font-size:18px;
@@ -125,6 +130,32 @@ html, body{
 .section.active p{
   opacity:1;
   transform:translateY(0);
+}
+
+/* =========================
+   TOP専用レイアウト
+========================= */
+.top-content{
+  width:100%;
+  max-width:800px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+
+.top-content h1{
+  width:100%;
+}
+
+.top-text{
+  width:100%;
+  max-width:800px;
+  display:flex;
+  flex-direction:column;
+}
+
+.top-text p{
+  width:100%;
 }
 
 /* =========================
@@ -200,28 +231,33 @@ html, body{
   /* セクション */
   .section{
     min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-start;
-    align-items:flex-start;
+    align-items:center;
     padding:15vh 20px 40px;
-    box-sizing:border-box;
   }
 
   /* 見出し */
   .section h1{
-    order:1;
+    width:100%;
+    max-width:800px;
     margin:0 0 20px;
     font-size:clamp(32px, 10vw, 60px);
   }
 
   /* 文章 */
   .section p{
-    order:2;
-    max-width:100%;
+    width:100%;
+    max-width:800px;
     margin:0 0 18px;
     font-size:15px;
     line-height:1.8;
+  }
+
+  .top-content{
+    width:100%;
+  }
+
+  .top-text{
+    width:100%;
   }
 
   .anchor-img{
