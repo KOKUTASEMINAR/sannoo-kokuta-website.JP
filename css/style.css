@@ -333,7 +333,7 @@ border-radius:12px;
   stroke-dashoffset:3000;
 
   animation:
-    drawText 2.5s ease forwards,
+    drawText 4s ease forwards,
     waveOut 2s ease forwards 2s;
 
   filter:
@@ -387,7 +387,7 @@ border-radius:12px;
 /* OP消える */
 .opening.hide{
   animation:
-    opHide 0.3s ease forwards;
+    opHide 1s ease forwards;
 }
 
 @keyframes opHide{
