@@ -333,8 +333,8 @@ border-radius:12px;
   stroke-dashoffset:3000;
 
   animation:
-    drawText 4s ease forwards,
-    waveOut 2s ease forwards 2s;
+    drawText 5s ease forwards,
+    waveOut 4s ease forwards 4s;
 
   filter:
     drop-shadow(
