@@ -334,7 +334,7 @@ border-radius:12px;
 
   animation:
     drawText 2.5s ease forwards,
-    waveOut 2s ease forwards 4.2s;
+    waveOut 2s ease forwards 1s;
 
   filter:
     drop-shadow(
