@@ -295,4 +295,4 @@ setTimeout(() => {
 
   opening.classList.add("hide");
 
-}, 300);
+}, 1000);
