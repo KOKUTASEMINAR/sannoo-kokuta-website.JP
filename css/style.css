@@ -149,6 +149,15 @@ html, body{
 
   /* 紹介文の横幅 */
   width:calc(100% - 140px);
+
+  /* すりガラス風の背景 */
+background:rgba(0,0,0,0.15);
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+
+padding:20px;
+box-sizing:border-box;
+border-radius:12px;
 }
 
 .top-text p{
