@@ -92,9 +92,10 @@ html, body{
    セクション
 ========================= */
 .section{
-  height:100vh;
+  min-height:100vh;
 
   display:flex;
+  flex-direction:column;
   justify-content:flex-start;
   align-items:flex-start;
 
@@ -107,6 +108,7 @@ html, body{
 
 .section h1{
   margin-top:15vh;
+  margin-bottom:25px;
 
   font-size:clamp(40px, 3vw, 60px);
 
@@ -120,7 +122,23 @@ html, body{
   transition:opacity 1s ease, transform 1s ease;
 }
 
-.section.active h1{
+.section p{
+  max-width:800px;
+
+  margin:0 0 20px;
+
+  color:#fff;
+  font-size:18px;
+  line-height:2;
+
+  opacity:0;
+  transform:translateY(40px);
+
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+.section.active h1,
+.section.active p{
   opacity:1;
   transform:translateY(0);
 }
@@ -198,11 +216,18 @@ html, body{
 
   .logo{ font-size:24px; }
 
-  .section{ padding:0 20px; }
+  .section{
+  padding:0 20px;
+}
 
-  .section h1{
-    font-size:clamp(32px, 10vw, 60px);
-  }
+.section h1{
+  font-size:clamp(32px, 10vw, 60px);
+}
+
+.section p{
+  font-size:15px;
+  line-height:1.8;
+}
 
   .anchor-img{ width:54px; }
 
