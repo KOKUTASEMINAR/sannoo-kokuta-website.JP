@@ -333,7 +333,7 @@ border-radius:12px;
   stroke-dashoffset:3000;
 
   animation:
-    drawText 4s ease forwards,
+    drawText 2.5s ease forwards,
     waveOut 2s ease forwards 4.2s;
 
   filter:
