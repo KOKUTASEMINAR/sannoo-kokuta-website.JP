@@ -164,18 +164,8 @@ border-radius:12px;
   margin:0;
 
   color:#fff;
-  font-size:18px;
+  font-size:30px;
   line-height:2;
-
-  opacity:0;
-  transform:translateY(40px);
-
-  transition:opacity 1s ease, transform 1s ease;
-}
-
-.section.active .top-text p{
-  opacity:1;
-  transform:translateY(0);
 }
 
 /* =========================
