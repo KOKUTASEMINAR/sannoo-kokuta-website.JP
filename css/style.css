@@ -465,7 +465,7 @@ body {
 
 .activity-subtitle {
   position: absolute;
-  top: 27vh;
+  top: 30vh;
   left: 70px;
   width: calc(100% - 140px);
 
@@ -484,7 +484,7 @@ body {
 
 .activity-cards {
   position: absolute;
-  top: 36vh;
+  top: 40vh;
   left: 50%;
   transform: translateX(-50%);
 
