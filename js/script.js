@@ -101,8 +101,6 @@ window.addEventListener("load", () => {
 
 window.addEventListener("scroll", () => {
 
-  /* ナビ */
-
   const nav =
     document.getElementById("nav");
 
@@ -308,16 +306,13 @@ if (opening) {
 
   if (sessionStorage.getItem("openingPlayed")) {
 
-    // 再生済みなら完全に非表示
     opening.style.display = "none";
     opening.setAttribute("aria-hidden", "true");
 
   } else {
 
-    // 初回再生を記録
     sessionStorage.setItem("openingPlayed", "true");
 
-    // 文字アニメーション終了後にフェードアウト
     setTimeout(() => {
 
       opening.classList.add("hide");
@@ -549,3 +544,121 @@ document.addEventListener("keydown", event => {
   }
 
 });
+
+
+/* =========================
+   ページ切り替え：波
+========================= */
+
+const pageTransition =
+  document.querySelector(".page-transition");
+
+const pageMenuLinks =
+  document.querySelectorAll(".menu a");
+
+const pageReducedMotion =
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let pageTransitioning = false;
+
+
+/* メニュークリック */
+
+pageMenuLinks.forEach(link => {
+
+  link.addEventListener("click", event => {
+
+    const href =
+      link.getAttribute("href");
+
+    if (!href) return;
+
+    /* 通常の別タブ操作などは妨げない */
+
+    if (
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.metaKey ||
+      link.target === "_blank" ||
+      link.hasAttribute("download")
+    ) {
+      return;
+    }
+
+    const destination =
+      new URL(href, location.href);
+
+    /* 外部サイトには演出を適用しない */
+
+    if (destination.origin !== location.origin) return;
+
+    /* 動きを減らす設定なら通常移動 */
+
+    if (pageReducedMotion || !pageTransition) return;
+
+    event.preventDefault();
+
+    /* 連続クリック防止 */
+
+    if (pageTransitioning) return;
+
+    pageTransitioning = true;
+
+    /* スマホメニューを閉じる */
+
+    const menu =
+      document.getElementById("menu");
+
+    if (menu) {
+      menu.classList.remove("active");
+    }
+
+    /* 移動先に演出を引き継ぐ */
+
+    try {
+      sessionStorage.setItem("kt-trans", "wave");
+    } catch (e) {}
+
+    /* 波のアニメーション開始 */
+
+    document.documentElement.classList.add("page-leave-wave");
+
+    /* 波が画面を覆ったら移動 */
+
+    setTimeout(() => {
+      location.href = destination.href;
+    }, 760);
+
+  });
+
+});
+
+
+/* =========================
+   移動先：波を画面外へ流す
+========================= */
+
+if (
+  document.documentElement.classList.contains("page-enter-wave")
+) {
+
+  const wave =
+    document.querySelector(".page-wave");
+
+  if (wave) {
+
+    wave.addEventListener("animationend", event => {
+
+      if (event.animationName === "pageWaveOut") {
+
+        document.documentElement.classList.remove("page-enter-wave");
+
+      }
+
+    }, { once: true });
+
+  }
+
+}
