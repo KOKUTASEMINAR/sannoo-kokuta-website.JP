@@ -5,6 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KOKUTASEMINAR</title>
+
+<!-- 移動先で波を消す準備 -->
+<script>
+try {
+  if (sessionStorage.getItem("kt-trans") === "wave") {
+    sessionStorage.removeItem("kt-trans");
+    document.documentElement.classList.add("page-enter-wave");
+  }
+} catch (e) {}
+</script>
+
 <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -75,7 +86,6 @@
     </p>
   </div>
 
-  <!-- SCROLL -->
   <a class="cue" href="#about">SCROLL</a>
 </section>
 
@@ -85,7 +95,6 @@
   id="about"
   data-bg="img/bg2.png"
 >
-  <!-- 水面の光 -->
   <div class="caustics" aria-hidden="true">
     <i></i>
     <i></i>
@@ -144,7 +153,6 @@
 
   <div class="activity-cards">
 
-    <!-- 映像プロジェクト -->
     <div class="activity-card" data-detail-image="img/video-project.png">
       <h2>映像プロジェクト</h2>
 
@@ -154,7 +162,6 @@
       </div>
     </div>
 
-    <!-- 外部企業 -->
     <div class="activity-card" data-detail-image="img/external-company.png">
       <h2>外部企業</h2>
 
@@ -164,7 +171,6 @@
       </div>
     </div>
 
-    <!-- 内部活動 -->
     <div class="activity-card" data-detail-image="img/internal-activity.png">
       <h2>内部活動</h2>
 
@@ -220,6 +226,20 @@
     alt=""
     class="anchor-img"
   >
+</div>
+
+<!-- 波のページ切り替え -->
+<div class="page-transition" aria-hidden="true">
+  <svg class="page-wave" viewBox="0 0 1600 1000"
+       preserveAspectRatio="none">
+
+    <path class="wave-blue"
+      d="M260,0 L1470,0 C1410,55 1530,112 1530,167 C1530,222 1410,278 1410,333 C1410,388 1530,445 1530,500 C1530,555 1410,612 1410,667 C1410,722 1530,778 1530,833 C1530,888 1410,945 1410,1000 L260,1000 C320,945 200,888 200,833 C200,778 320,722 320,667 C320,612 200,555 200,500 C200,445 320,388 320,333 C320,278 200,222 200,167 C200,112 320,55 320,0 Z"/>
+
+    <path class="wave-navy"
+      d="M200,0 L1400,0 C1330,55 1470,145 1470,200 C1470,255 1330,345 1330,400 C1330,455 1470,545 1470,600 C1470,655 1330,745 1330,800 C1330,855 1470,945 1470,1000 L200,1000 C130,945 270,855 270,800 C270,745 130,655 130,600 C130,545 270,455 270,400 C270,345 130,255 130,200 C130,145 270,55 270,0 Z"/>
+
+  </svg>
 </div>
 
 <script src="js/script.js"></script>
