@@ -309,8 +309,8 @@ html, body{
 /* 宝箱画像の配置 */
 
 .activity-image{
-  width:200%;
-  height:300px;
+  width:1500%;
+  height:250px;
   display:flex;
   justify-content:center;
   align-items:center;
@@ -318,8 +318,8 @@ html, body{
 }
 
 .activity-image img{
-  width:185%;
-  max-width:320px;
+  width:135%;
+  max-width:270px;
   height:auto;
   object-fit:contain;
   filter:drop-shadow(0 10px 15px rgba(0,0,0,0.5));
