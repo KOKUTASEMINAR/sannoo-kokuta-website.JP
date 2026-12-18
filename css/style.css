@@ -93,7 +93,7 @@ html, body{
   text-decoration:none;
 
   font-weight:700;
-  font-size:24px;
+  font-size:30px;
 
   transition:0.3s;
 }
@@ -202,6 +202,8 @@ html, body{
    ABOUT
 ========================= */
 
+/* 見出し */
+
 .about-title{
   position:absolute;
 
@@ -209,32 +211,34 @@ html, body{
   left:70px;
 }
 
+
+/* 紹介文 */
+
 .about-subtitle{
   position:absolute;
 
-  top:23vh;
-  left:50%;
+  top:27vh;
+  left:70px;
 
-  transform:translateX(-50%);
+  width:calc(100% - 140px);
 
-  width:80%;
-
-  padding:10px;
+  padding:10px 15px;
   box-sizing:border-box;
-
-  text-align:center;
 
   color:#fff;
   font-size:20px;
+  text-align:left;
 
-  background:rgba(255,255,255,0.2);
+  background:rgba(0,0,0,0.15);
 
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
+
+  border-radius:8px;
 }
 
 
-/* ABOUT 3パネル */
+/* 3つのパネル */
 
 .about-cards{
   position:absolute;
@@ -251,6 +255,9 @@ html, body{
 
   gap:30px;
 }
+
+
+/* パネル本体 */
 
 .about-card{
   min-height:190px;
@@ -269,6 +276,9 @@ html, body{
   border:1px solid rgba(255,255,255,0.2);
 }
 
+
+/* パネル見出し */
+
 .about-card h2{
   margin:0 0 25px;
   padding:8px;
@@ -277,6 +287,9 @@ html, body{
 
   background:rgba(0,0,0,0.2);
 }
+
+
+/* パネル文章 */
 
 .about-card ul{
   padding-left:20px;
@@ -293,6 +306,8 @@ html, body{
    ACTIVITY
 ========================= */
 
+/* 見出し */
+
 .activity-title{
   position:absolute;
 
@@ -301,35 +316,33 @@ html, body{
 }
 
 
-/* ACTIVITY説明文 */
+/* 紹介文 */
 
 .activity-subtitle{
   position:absolute;
 
-  top:23vh;
-  left:50%;
+  top:27vh;
+  left:70px;
 
-  transform:translateX(-50%);
+  width:calc(100% - 140px);
 
-  width:65%;
-
-  padding:10px;
-
+  padding:10px 15px;
   box-sizing:border-box;
-
-  text-align:center;
 
   color:#fff;
   font-size:18px;
+  text-align:left;
 
-  background:rgba(255,255,255,0.2);
+  background:rgba(0,0,0,0.15);
 
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
+
+  border-radius:8px;
 }
 
 
-/* ACTIVITY 3項目 */
+/* 3つの活動 */
 
 .activity-cards{
   position:absolute;
@@ -346,6 +359,9 @@ html, body{
 
   gap:30px;
 }
+
+
+/* 活動カード */
 
 .activity-card{
   text-align:center;
@@ -371,7 +387,7 @@ html, body{
 }
 
 
-/* 宝箱画像 */
+/* 宝箱画像の配置 */
 
 .activity-image{
   width:100%;
@@ -485,16 +501,19 @@ html, body{
   }
 
   .menu a{
-    font-size:18px;
+    font-size:20px;
   }
 
   .logo{
     font-size:24px;
   }
 
+
+  /* セクション共通 */
+
   .section{
-    min-height:100vh;
     height:auto;
+    min-height:100vh;
 
     padding:0 20px;
   }
@@ -530,9 +549,10 @@ html, body{
   }
 
   .about-subtitle{
-    top:22vh;
+    top:25vh;
+    left:20px;
 
-    width:90%;
+    width:calc(100% - 40px);
 
     font-size:14px;
   }
@@ -575,11 +595,12 @@ html, body{
   }
 
   .activity-subtitle{
-    top:22vh;
+    top:25vh;
+    left:20px;
 
-    width:90%;
+    width:calc(100% - 40px);
 
-    font-size:13px;
+    font-size:14px;
   }
 
   .activity-cards{
