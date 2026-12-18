@@ -430,8 +430,6 @@ body {
   animation: caus2 75s linear infinite;
 }
 
-/* 画像1枚分ずつ移動してループ */
-
 @keyframes caus {
   from {
     background-position: 0 0;
@@ -812,6 +810,8 @@ body.modal-open {
     font-size: 24px;
   }
 
+  /* セクション共通 */
+
   .section {
     height: auto;
     min-height: 100vh;
@@ -838,31 +838,57 @@ body.modal-open {
   }
 
   .cue {
-     display: none;
+    display: none;
   }
 
-  /* ABOUT */
+
+  /* =========================
+     ABOUT スマホ配置
+  ========================= */
+
+  .about-section {
+    height: auto;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 100px 20px 60px;
+  }
 
   .about-title {
-    top: 13vh;
-    left: 20px;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
   }
 
   .about-subtitle {
-    top: 25vh;
-    left: 20px;
-    width: calc(100% - 40px);
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    margin-top: 20px;
+
     font-size: 14px;
   }
 
   .about-cards {
-    top: 34vh;
-    width: 90%;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
 
+    width: 100%;
+    margin-top: 25px;
+
+    display: grid;
     grid-template-columns: 1fr;
     gap: 15px;
 
-    padding-bottom: 30px;
+    padding-bottom: 0;
   }
 
   .about-card {
@@ -883,28 +909,54 @@ body.modal-open {
     font-size: 14px;
   }
 
-  /* ACTIVITY */
+
+  /* =========================
+     ACTIVITY スマホ配置
+  ========================= */
+
+  .activity-section {
+    height: auto;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 100px 20px 60px;
+  }
 
   .activity-title {
-    top: 13vh;
-    left: 20px;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
   }
 
   .activity-subtitle {
-    top: 25vh;
-    left: 20px;
-    width: calc(100% - 40px);
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    margin-top: 20px;
+
     font-size: 14px;
   }
 
   .activity-cards {
-    top: 34vh;
-    width: 90%;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
 
+    width: 100%;
+    margin-top: 25px;
+
+    display: grid;
     grid-template-columns: 1fr;
     gap: 25px;
 
-    padding-bottom: 40px;
+    padding-bottom: 0;
   }
 
   .activity-card h2 {
@@ -927,7 +979,10 @@ body.modal-open {
     font-size: 11px;
   }
 
-  /* ポップアップ */
+
+  /* =========================
+     ポップアップ
+  ========================= */
 
   .activity-modal-content {
     width: 96%;
@@ -956,7 +1011,10 @@ body.modal-open {
     max-height: 90vh;
   }
 
-  /* 碇・鎖 */
+
+  /* =========================
+     碇・鎖
+  ========================= */
 
   .anchor-img {
     width: 54px;
@@ -966,6 +1024,7 @@ body.modal-open {
     width: 30px;
     right: 26.6px;
   }
+
 }
 
 
