@@ -8,6 +8,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
   opacity: 1;
   transform: scale(1);
 }
@@ -16,6 +17,7 @@
   opacity: 1;
   transform: scale(1);
 }
+
 
 /* =========================
    全体
@@ -31,6 +33,7 @@
 
   color: #fff;
 }
+
 
 /* =========================
    CONTACTタイトル
@@ -62,6 +65,7 @@
   opacity: .75;
 }
 
+
 /* =========================
    カード共通
 ========================= */
@@ -79,6 +83,7 @@
 
   box-shadow: 0 10px 30px rgba(0,0,0,.15);
 }
+
 
 /* =========================
    見出し
@@ -104,6 +109,7 @@
   letter-spacing: 2px;
   opacity: .8;
 }
+
 
 /* =========================
    フォーム
@@ -175,6 +181,7 @@
   box-shadow: 0 0 0 3px rgba(141,220,255,.12);
 }
 
+
 /* =========================
    送信ボタン
 ========================= */
@@ -214,6 +221,7 @@
   color: #bceaff;
 }
 
+
 /* =========================
    担当・所在地
 ========================= */
@@ -242,6 +250,7 @@
   font-size: 15px;
   line-height: 1.8;
 }
+
 
 /* =========================
    Instagram
@@ -286,6 +295,7 @@
 .instagram-arrow {
   margin-left: auto;
 }
+
 
 /* =========================
    ACCESS MAP
@@ -337,6 +347,7 @@
   color: #fff;
 }
 
+
 /* =========================
    FOOTER
 ========================= */
@@ -367,11 +378,195 @@
   opacity: .7;
 }
 
-/* =========================
-   スマートフォン
-========================= */
 
-@media (max-width:768px) {
+/* =================================================
+   PC：1画面レイアウト
+================================================= */
+
+@media (min-width: 769px) {
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .contact-main {
+    width: min(1200px, calc(100% - 80px));
+    height: 100vh;
+    box-sizing: border-box;
+
+    padding: 85px 0 20px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-title {
+    flex-shrink: 0;
+    margin-bottom: 22px;
+  }
+
+  .contact-title h1 {
+    font-size: clamp(38px, 4vw, 55px);
+  }
+
+  .contact-title p {
+    margin: 5px 0;
+    font-size: 15px;
+  }
+
+  .contact-title span {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+
+  /* 2列×2段 */
+  .contact-grid {
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 0.65fr;
+    gap: 15px;
+  }
+
+  .contact-block {
+    min-height: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px 25px;
+    overflow: auto;
+  }
+
+  /* 見出し */
+  .block-title {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+  }
+
+  .block-title h2 {
+    font-size: 18px;
+  }
+
+  .block-title p {
+    margin-top: 4px;
+    font-size: 11px;
+  }
+
+  /* フォーム */
+  .form-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 15px;
+  }
+
+  .form-group {
+    margin-bottom: 10px;
+  }
+
+  .form-group label {
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .form-group textarea {
+    min-height: 65px;
+    height: 65px;
+    resize: none;
+  }
+
+  .message-group {
+    grid-column: 1 / -1;
+  }
+
+  .submit-button {
+    width: 200px;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  #formNotice {
+    margin: 5px 0 0;
+  }
+
+  /* 担当・所在地 */
+  .information-row {
+    grid-template-columns: 120px 1fr;
+    gap: 10px;
+    padding: 9px 5px;
+  }
+
+  .information-label,
+  .information-value {
+    font-size: 12px;
+  }
+
+  /* Instagram */
+  .instagram-description {
+    font-size: 12px;
+  }
+
+  .instagram-link {
+    width: 220px;
+    margin-top: 15px;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  /* 地図 */
+  .map-placeholder {
+    height: 100px;
+  }
+
+  .map-placeholder span {
+    font-size: 30px;
+  }
+
+  .map-placeholder p {
+    margin: 5px;
+    font-size: 14px;
+  }
+
+  .map-placeholder small {
+    font-size: 10px;
+  }
+
+  .map-link {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  /* PCではフッター非表示 */
+  .contact-footer {
+    display: none;
+  }
+
+}
+
+
+/* =================================================
+   スマートフォン
+================================================= */
+
+@media (max-width: 768px) {
+
+  html,
+  body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
 
   .contact-main {
     width: calc(100% - 30px);
@@ -431,6 +626,12 @@
 
   .map-placeholder {
     height: 230px;
+  }
+
+  .contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
   }
 
 }
