@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>CONTACT | KOKUTASEMINAR</title>
 
 <!-- 大元のCSS -->
@@ -44,149 +45,162 @@
   </header>
 
 
-  <!-- お問い合わせフォーム -->
-  <section class="contact-block">
+  <div class="contact-grid">
 
-    <div class="block-title">
-      <h2>CONTACT FORM</h2>
-      <p>お問い合わせ</p>
-    </div>
+    <!-- お問い合わせフォーム -->
+    <section class="contact-block form-block">
 
-    <form id="contactForm">
-
-      <div class="form-group">
-        <label for="name">お名前 <span>必須</span></label>
-        <input type="text" id="name" name="name"
-          placeholder="お名前を入力してください" required>
+      <div class="block-title">
+        <h2>CONTACT FORM</h2>
+        <p>お問い合わせ</p>
       </div>
 
-      <div class="form-group">
-        <label for="email">メールアドレス <span>必須</span></label>
-        <input type="email" id="email" name="email"
-          placeholder="example@example.com" required>
+      <form id="contactForm">
+
+        <div class="form-fields">
+
+          <div class="form-group">
+            <label for="name">お名前 <span>必須</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="お名前を入力してください"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">メールアドレス <span>必須</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@example.com"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="category">お問い合わせ種別</label>
+
+            <select id="category" name="category">
+              <option value="">選択してください</option>
+              <option value="ゼミについて">ゼミについて</option>
+              <option value="活動について">活動について</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+
+          <div class="form-group message-group">
+            <label for="message">お問い合わせ内容 <span>必須</span></label>
+
+            <textarea
+              id="message"
+              name="message"
+              placeholder="お問い合わせ内容を入力してください"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+
+        </div>
+
+        <button type="submit" class="submit-button">
+          SEND MESSAGE <span>›</span>
+        </button>
+
+        <p id="formNotice" aria-live="polite"></p>
+
+      </form>
+
+    </section>
+
+
+    <!-- 担当・所在地 -->
+    <section class="contact-block">
+
+      <div class="block-title">
+        <h2>INFORMATION</h2>
+        <p>担当・所在地</p>
       </div>
 
-      <div class="form-group">
-        <label for="category">お問い合わせ種別</label>
-        <select id="category" name="category">
-          <option value="">選択してください</option>
-          <option value="ゼミについて">ゼミについて</option>
-          <option value="活動について">活動について</option>
-          <option value="その他">その他</option>
-        </select>
+      <div class="information-row">
+        <div class="information-label">担当者</div>
+        <div class="information-value">担当者名を入力</div>
       </div>
 
-      <div class="form-group">
-        <label for="message">お問い合わせ内容 <span>必須</span></label>
-        <textarea id="message" name="message"
-          placeholder="お問い合わせ内容を入力してください"
-          rows="6" required></textarea>
+      <div class="information-row">
+        <div class="information-label">所属・役職</div>
+        <div class="information-value">所属・役職を入力</div>
       </div>
 
-      <button type="submit" class="submit-button">
-        SEND MESSAGE <span>›</span>
-      </button>
-
-      <p id="formNotice" aria-live="polite"></p>
-
-    </form>
-
-  </section>
-
-
-  <!-- 担当 -->
-  <section class="contact-block">
-
-    <div class="block-title">
-      <h2>PERSON IN CHARGE</h2>
-      <p>担当</p>
-    </div>
-
-    <div class="information-row">
-      <div class="information-label">担当者</div>
-      <div class="information-value">担当者名を入力</div>
-    </div>
-
-    <div class="information-row">
-      <div class="information-label">所属・役職</div>
-      <div class="information-value">所属・役職を入力</div>
-    </div>
-
-  </section>
-
-
-  <!-- 所在地 -->
-  <section class="contact-block">
-
-    <div class="block-title">
-      <h2>LOCATION</h2>
-      <p>所在地・最寄り駅</p>
-    </div>
-
-    <div class="information-row">
-      <div class="information-label">所在地</div>
-      <div class="information-value">住所を入力</div>
-    </div>
-
-    <div class="information-row">
-      <div class="information-label">最寄り駅</div>
-      <div class="information-value">駅名を入力</div>
-    </div>
-
-    <div class="information-row">
-      <div class="information-label">アクセス</div>
-      <div class="information-value">所要時間を入力</div>
-    </div>
-
-  </section>
-
-
-  <!-- Instagram -->
-  <section class="contact-block">
-
-    <div class="block-title">
-      <h2>INSTAGRAM</h2>
-      <p>公式Instagram</p>
-    </div>
-
-    <p class="instagram-description">
-      ゼミの活動や日々の様子を発信しています。
-    </p>
-
-    <a href="#" class="instagram-link" id="instagramLink">
-      <span class="instagram-symbol">◎</span>
-      Instagram
-      <span class="instagram-arrow">↗</span>
-    </a>
-
-  </section>
-
-
-  <!-- ACCESS MAP -->
-  <section class="contact-block">
-
-    <div class="block-title">
-      <h2>ACCESS MAP</h2>
-      <p>アクセスマップ</p>
-    </div>
-
-    <div class="map-area">
-
-      <!-- 後からGoogleマップのiframeを追加 -->
-
-      <div class="map-placeholder">
-        <span>⌖</span>
-        <p>ACCESS MAP</p>
-        <small>Google MAP</small>
+      <div class="information-row">
+        <div class="information-label">所在地</div>
+        <div class="information-value">住所を入力</div>
       </div>
 
-    </div>
+      <div class="information-row">
+        <div class="information-label">最寄り駅</div>
+        <div class="information-value">駅名を入力</div>
+      </div>
 
-    <a href="#" class="map-link" id="mapLink">
-      Googleマップで見る ↗
-    </a>
+      <div class="information-row">
+        <div class="information-label">アクセス</div>
+        <div class="information-value">所要時間を入力</div>
+      </div>
 
-  </section>
+    </section>
+
+
+    <!-- Instagram -->
+    <section class="contact-block">
+
+      <div class="block-title">
+        <h2>INSTAGRAM</h2>
+        <p>公式Instagram</p>
+      </div>
+
+      <p class="instagram-description">
+        ゼミの活動や日々の様子を発信しています。
+      </p>
+
+      <a href="#" class="instagram-link" id="instagramLink">
+        <span class="instagram-symbol">◎</span>
+        Instagram
+        <span class="instagram-arrow">↗</span>
+      </a>
+
+    </section>
+
+
+    <!-- ACCESS MAP -->
+    <section class="contact-block">
+
+      <div class="block-title">
+        <h2>ACCESS MAP</h2>
+        <p>アクセスマップ</p>
+      </div>
+
+      <div class="map-area">
+
+        <!-- 後からGoogleマップのiframeを追加 -->
+
+        <div class="map-placeholder">
+          <span>⌖</span>
+          <p>ACCESS MAP</p>
+          <small>Google MAP</small>
+        </div>
+
+      </div>
+
+      <a href="#" class="map-link" id="mapLink">
+        Googleマップで見る ↗
+      </a>
+
+    </section>
+
+  </div>
 
 </main>
 
