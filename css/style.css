@@ -838,7 +838,7 @@ body.modal-open {
   }
 
   .cue {
-    bottom: 18px;
+     display: none;
   }
 
   /* ABOUT */
