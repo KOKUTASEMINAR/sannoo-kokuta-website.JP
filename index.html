@@ -38,7 +38,9 @@
 <!-- =========================
      背景切り替え
 ========================= -->
-<div class="bg active" id="bg1"></div>
+<div class="bg active" id="bg1"
+     style="background-image:url('img/bg1.png')"></div>
+
 <div class="bg" id="bg2"></div>
 
 
@@ -47,7 +49,7 @@
 ========================= -->
 <div class="nav" id="nav">
 
-  <a class="logo" href="#top">
+  <a class="logo" href="./index.html">
     KOKUTA
   </a>
 
@@ -57,9 +59,18 @@
 
   <div class="menu" id="menu">
 
-    <a href="#top">TOP</a>
-    <a href="#about">ABOUT</a>
-    <a href="#activity">ACTIVITY</a>
+    <!-- 別ページへのリンクは変更しない -->
+    <a href="./information/">
+      INFORMATION
+    </a>
+
+    <a href="./about/">
+      ABOUT
+    </a>
+
+    <a href="./contact/">
+      CONTACT
+    </a>
 
   </div>
 
@@ -71,14 +82,15 @@
 ========================= -->
 <section
   class="section top-section"
-  id="top"
   data-bg="img/bg1.png"
 >
 
+  <!-- TOP見出し -->
   <div class="top-title">
     <h1>TOP</h1>
   </div>
 
+  <!-- TOP紹介文 -->
   <div class="top-text">
 
     <p>
@@ -110,24 +122,22 @@
 ========================= -->
 <section
   class="section about-section"
-  id="about"
   data-bg="img/bg2.png"
 >
 
-  <!-- 見出し -->
+  <!-- ABOUT見出し -->
   <div class="about-title">
     <h1>ABOUT</h1>
   </div>
 
-  <!-- 説明文 -->
+  <!-- ABOUT紹介文 -->
   <div class="about-subtitle">
     コンテンツ産業におけるプロデュース・アプローチの研究と実践
   </div>
 
-  <!-- 3つのパネル -->
+  <!-- ABOUT 3つのパネル -->
   <div class="about-cards">
 
-    <!-- 研究テーマ -->
     <div class="about-card">
 
       <h2>研究テーマ</h2>
@@ -140,7 +150,6 @@
     </div>
 
 
-    <!-- ゼミの特徴 -->
     <div class="about-card">
 
       <h2>ゼミの特徴</h2>
@@ -153,7 +162,6 @@
     </div>
 
 
-    <!-- 主な活動 -->
     <div class="about-card">
 
       <h2>主な活動</h2>
@@ -175,22 +183,20 @@
 ========================= -->
 <section
   class="section activity-section"
-  id="activity"
   data-bg="img/bg3.png"
 >
 
-  <!-- 見出し -->
+  <!-- ACTIVITY見出し -->
   <div class="activity-title">
     <h1>ACTIVITY</h1>
   </div>
 
-  <!-- 説明文 -->
+  <!-- ACTIVITY紹介文 -->
   <div class="activity-subtitle">
     様々な活動を通じて、コンテンツ業界への理解を深掘！！
   </div>
 
-
-  <!-- 3つの活動 -->
+  <!-- ACTIVITY 3つの項目 -->
   <div class="activity-cards">
 
     <!-- 映像プロジェクト -->
@@ -242,7 +248,10 @@
 <!-- =========================
      碇
 ========================= -->
-<div class="anchor-wrap" id="anchorWrap">
+<div
+  class="anchor-wrap"
+  id="anchorWrap"
+>
 
   <img
     src="img/ikari.png"
