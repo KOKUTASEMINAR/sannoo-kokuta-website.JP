@@ -402,8 +402,6 @@ body {
   );
 }
 
-/* ABOUTが表示されている間だけ表示 */
-
 .section.active .caustics {
   opacity: 0.5;
   visibility: visible;
@@ -429,8 +427,6 @@ body {
 
   animation: caus2 75s linear infinite;
 }
-
-/* 画像1枚分ずつ移動してループ */
 
 @keyframes caus {
   from {
@@ -1057,5 +1053,85 @@ body.modal-open {
   to {
     opacity: 0;
     visibility: hidden;
+  }
+}
+
+
+/* =========================
+   ページ切り替え：波
+========================= */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 21000;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.page-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160vw;
+  height: 100%;
+  transform: translateX(-160vw);
+}
+
+.wave-blue {
+  fill: #2b7bb4;
+}
+
+.wave-navy {
+  fill: #082a4d;
+}
+
+/* 波を表示 */
+
+.page-leave-wave .page-transition,
+.page-enter-wave .page-transition {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* ページ移動前：波が画面を覆う */
+
+.page-leave-wave .page-wave {
+  animation: pageWaveIn 0.76s cubic-bezier(.6,.05,.4,1) forwards;
+}
+
+/* ページ移動後：波が画面外へ消える */
+
+.page-enter-wave .page-wave {
+  transform: translateX(-30vw);
+  animation: pageWaveOut 0.85s cubic-bezier(.6,.05,.4,1) 0.1s forwards;
+}
+
+@keyframes pageWaveIn {
+  from {
+    transform: translateX(-160vw);
+  }
+
+  to {
+    transform: translateX(-30vw);
+  }
+}
+
+@keyframes pageWaveOut {
+  from {
+    transform: translateX(-30vw);
+  }
+
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* 動きを減らす設定 */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    display: none;
   }
 }
