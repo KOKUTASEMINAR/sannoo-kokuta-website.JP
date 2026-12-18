@@ -476,7 +476,7 @@ body {
   font-size: 18px;
   text-align: left;
 
-  background: rgba(0,0,0,0.15);
+  background: rgba(5, 20, 65, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-radius: 8px;
@@ -506,7 +506,7 @@ body {
   color: #fff;
   font-size: 22px;
 
-  background: rgba(255,255,255,0.18);
+  background: rgba((5, 20, 65, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.15);
