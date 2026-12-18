@@ -301,16 +301,23 @@ animate();
    OPENING
 ========================= */
 
-const opening =
-  document.getElementById("opening");
+const opening = document.getElementById("opening");
 
-setTimeout(() => {
+if (!sessionStorage.getItem("openingPlayed")) {
 
-  if (opening) {
+  // 初回だけOPを表示
+  sessionStorage.setItem("openingPlayed", "true");
+
+  setTimeout(() => {
     opening.classList.add("hide");
-  }
+  }, 3500);
 
-}, 3500);
+} else {
+
+  // 2回目以降はOPを表示しない
+  opening.classList.add("hide");
+
+}
 
 
 /* =========================
