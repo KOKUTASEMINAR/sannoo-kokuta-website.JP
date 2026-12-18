@@ -1,14 +1,23 @@
+
+/* =========================
+   基本設定
+========================= */
+
 html, body{
   margin:0;
   padding:0;
+
   background:#000;
+
   overflow-x:hidden;
   scroll-behavior:smooth;
 }
 
+
 /* =========================
    背景
 ========================= */
+
 .bg{
   position:fixed;
   inset:0;
@@ -20,7 +29,9 @@ html, body{
   opacity:0;
   transform:scale(1.05);
 
-  transition:opacity 1.2s ease, transform 1.8s ease;
+  transition:
+    opacity 1.2s ease,
+    transform 1.8s ease;
 
   z-index:0;
   background-color:#000;
@@ -32,9 +43,11 @@ html, body{
   z-index:1;
 }
 
+
 /* =========================
-   ナビ
+   ナビゲーション
 ========================= */
+
 .nav{
   position:fixed;
   top:0;
@@ -65,6 +78,7 @@ html, body{
 .logo{
   color:#fff;
   text-decoration:none;
+
   font-weight:700;
   font-size:30px;
 }
@@ -77,22 +91,34 @@ html, body{
 .menu a{
   color:#fff;
   text-decoration:none;
+
   font-weight:700;
-  font-size:30px;
+  font-size:24px;
+
+  transition:0.3s;
+}
+
+.menu a:hover{
+  opacity:0.6;
 }
 
 .hamburger{
   display:none;
+
   color:#fff;
   font-size:22px;
+
   cursor:pointer;
 }
 
+
 /* =========================
-   セクション
+   セクション共通
 ========================= */
+
 .section{
   height:100vh;
+  min-height:650px;
 
   display:flex;
   justify-content:flex-start;
@@ -105,8 +131,13 @@ html, body{
   z-index:2;
 }
 
+
+/* =========================
+   見出し共通
+========================= */
+
 .section h1{
-  margin-top:15vh;
+  margin:0;
 
   font-size:clamp(40px, 3vw, 60px);
 
@@ -117,7 +148,9 @@ html, body{
   opacity:0;
   transform:translateY(60px);
 
-  transition:opacity 1s ease, transform 1s ease;
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
 }
 
 .section.active h1{
@@ -125,38 +158,35 @@ html, body{
   transform:translateY(0);
 }
 
+
 /* =========================
-   TOP見出し
+   TOP
 ========================= */
+
 .top-title{
-  margin-top:15vh;
+  position:absolute;
+
+  top:15vh;
+  left:70px;
 }
 
-.top-title h1{
-  margin-top:0;
-}
-
-/* =========================
-   TOP紹介文
-========================= */
 .top-text{
   position:absolute;
 
-  /* 紹介文の位置 */
   top:30vh;
   left:70px;
 
-  /* 紹介文の横幅 */
   width:calc(100% - 140px);
 
-  /* すりガラス風の背景 */
-background:rgba(0,0,0,0.15);
-backdrop-filter:blur(8px);
--webkit-backdrop-filter:blur(8px);
+  background:rgba(0,0,0,0.15);
 
-padding:20px;
-box-sizing:border-box;
-border-radius:12px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+
+  padding:20px;
+  box-sizing:border-box;
+
+  border-radius:12px;
 }
 
 .top-text p{
@@ -167,12 +197,217 @@ border-radius:12px;
   line-height:2;
 }
 
+
 /* =========================
-   鎖（JS連動前提）
+   ABOUT
 ========================= */
+
+.about-title{
+  position:absolute;
+
+  top:15vh;
+  left:70px;
+}
+
+.about-subtitle{
+  position:absolute;
+
+  top:23vh;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:80%;
+
+  padding:10px;
+  box-sizing:border-box;
+
+  text-align:center;
+
+  color:#fff;
+  font-size:20px;
+
+  background:rgba(255,255,255,0.2);
+
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+
+/* ABOUT 3パネル */
+
+.about-cards{
+  position:absolute;
+
+  top:38vh;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:80%;
+
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+
+  gap:30px;
+}
+
+.about-card{
+  min-height:190px;
+
+  padding:20px 15px;
+  box-sizing:border-box;
+
+  color:#fff;
+  text-align:center;
+
+  background:rgba(255,255,255,0.22);
+
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.about-card h2{
+  margin:0 0 25px;
+  padding:8px;
+
+  font-size:22px;
+
+  background:rgba(0,0,0,0.2);
+}
+
+.about-card ul{
+  padding-left:20px;
+  text-align:left;
+}
+
+.about-card li{
+  margin-bottom:15px;
+  font-size:16px;
+}
+
+
+/* =========================
+   ACTIVITY
+========================= */
+
+.activity-title{
+  position:absolute;
+
+  top:15vh;
+  left:70px;
+}
+
+
+/* ACTIVITY説明文 */
+
+.activity-subtitle{
+  position:absolute;
+
+  top:23vh;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:65%;
+
+  padding:10px;
+
+  box-sizing:border-box;
+
+  text-align:center;
+
+  color:#fff;
+  font-size:18px;
+
+  background:rgba(255,255,255,0.2);
+
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+
+/* ACTIVITY 3項目 */
+
+.activity-cards{
+  position:absolute;
+
+  top:36vh;
+  left:50%;
+
+  transform:translateX(-50%);
+
+  width:80%;
+
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+
+  gap:30px;
+}
+
+.activity-card{
+  text-align:center;
+}
+
+
+/* 活動名 */
+
+.activity-card h2{
+  margin:0 0 25px;
+
+  padding:10px 5px;
+
+  color:#fff;
+  font-size:22px;
+
+  background:rgba(255,255,255,0.18);
+
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+
+/* 宝箱画像 */
+
+.activity-image{
+  width:100%;
+  height:200px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.activity-image img{
+  width:85%;
+  max-width:220px;
+
+  height:auto;
+
+  object-fit:contain;
+
+  filter:drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+
+  transition:transform 0.4s ease;
+}
+
+.activity-image img:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+
+/* =========================
+   鎖
+========================= */
+
 .chain-wrap{
   position:fixed;
-  top:0px;
+
+  top:0;
   right:30px;
 
   width:30px;
@@ -190,11 +425,14 @@ border-radius:12px;
   filter:drop-shadow(0 0 10px rgba(0,0,0,0.4));
 }
 
+
 /* =========================
-   碇（JS完全制御）
+   碇
 ========================= */
+
 .anchor-wrap{
   position:fixed;
+
   top:50px;
   right:13px;
 
@@ -208,55 +446,74 @@ border-radius:12px;
   height:auto;
 
   display:block;
+
   user-select:none;
   pointer-events:none;
 
   filter:drop-shadow(0 10px 25px rgba(0,0,0,0.45));
 }
 
+
 /* =========================
    スマホ
 ========================= */
+
 @media (max-width:768px){
 
-  .hamburger{ display:block; }
+  .hamburger{
+    display:block;
+  }
 
   .menu{
     display:none;
+
     position:absolute;
+
     top:60px;
     right:20px;
 
     flex-direction:column;
 
     background:rgba(0,0,0,0.9);
+
     padding:15px;
     border-radius:10px;
   }
 
-  .menu.active{ display:flex; }
-
-  .menu a{ font-size:20px; }
-
-  .logo{ font-size:24px; }
-
-  .section{ padding:0 20px; }
-
-  .section h1{
-    font-size:clamp(32px, 10vw, 60px);
+  .menu.active{
+    display:flex;
   }
 
-  /* TOP見出し */
+  .menu a{
+    font-size:18px;
+  }
+
+  .logo{
+    font-size:24px;
+  }
+
+  .section{
+    min-height:100vh;
+    height:auto;
+
+    padding:0 20px;
+  }
+
+
+  /* TOP */
+
   .top-title{
-    margin-top:15vh;
+    top:15vh;
+    left:20px;
   }
 
-  /* TOP紹介文 */
   .top-text{
     top:30vh;
     left:20px;
+
     width:calc(100% - 40px);
-    max-width:none;
+
+    padding:15px;
   }
 
   .top-text p{
@@ -264,17 +521,110 @@ border-radius:12px;
     line-height:1.8;
   }
 
-  .anchor-img{ width:54px; }
+
+  /* ABOUT */
+
+  .about-title{
+    top:13vh;
+    left:20px;
+  }
+
+  .about-subtitle{
+    top:22vh;
+
+    width:90%;
+
+    font-size:14px;
+  }
+
+  .about-cards{
+    top:34vh;
+
+    width:90%;
+
+    grid-template-columns:1fr;
+    gap:15px;
+
+    padding-bottom:30px;
+  }
+
+  .about-card{
+    min-height:auto;
+    padding:15px;
+  }
+
+  .about-card h2{
+    font-size:18px;
+    margin-bottom:15px;
+  }
+
+  .about-card ul{
+    margin:10px 0;
+  }
+
+  .about-card li{
+    font-size:14px;
+  }
+
+
+  /* ACTIVITY */
+
+  .activity-title{
+    top:13vh;
+    left:20px;
+  }
+
+  .activity-subtitle{
+    top:22vh;
+
+    width:90%;
+
+    font-size:13px;
+  }
+
+  .activity-cards{
+    top:34vh;
+
+    width:90%;
+
+    grid-template-columns:1fr;
+    gap:25px;
+
+    padding-bottom:40px;
+  }
+
+  .activity-card h2{
+    font-size:18px;
+    margin-bottom:10px;
+  }
+
+  .activity-image{
+    height:150px;
+  }
+
+  .activity-image img{
+    max-width:160px;
+  }
+
+
+  /* 碇・鎖 */
+
+  .anchor-img{
+    width:54px;
+  }
 
   .chain-wrap{
     width:30px;
     right:26.6px;
   }
+
 }
+
 
 /* =========================
    OPENING
 ========================= */
+
 .opening{
   position:fixed;
   inset:0;
@@ -295,13 +645,17 @@ border-radius:12px;
   overflow:hidden;
 }
 
+
 /* SVG */
+
 .op-svg{
   width:90%;
   max-width:1400px;
 }
 
+
 /* 文字 */
+
 .op-svg text{
 
   fill:none;
@@ -331,7 +685,9 @@ border-radius:12px;
     );
 }
 
+
 /* 描画 */
+
 @keyframes drawText{
 
   0%{
@@ -349,7 +705,9 @@ border-radius:12px;
   }
 }
 
+
 /* 波みたいに下へ */
+
 @keyframes waveOut{
 
   0%{
@@ -373,7 +731,9 @@ border-radius:12px;
   }
 }
 
+
 /* OP消える */
+
 .opening.hide{
   animation:
     opHide 0.6s ease forwards;
