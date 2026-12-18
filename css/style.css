@@ -371,51 +371,67 @@ body {
 .caustics {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  mix-blend-mode: overlay;
+  z-index: 0;
+  mix-blend-mode: screen;
+
+  opacity: 0.5;
 
   -webkit-mask-image: linear-gradient(
-    #000 0%,
-    rgba(0,0,0,.55) 45%,
-    transparent 85%
+    to bottom,
+    transparent 0%,
+    #000 15%,
+    #000 65%,
+    transparent 100%
   );
 
   mask-image: linear-gradient(
-    #000 0%,
-    rgba(0,0,0,.55) 45%,
-    transparent 85%
+    to bottom,
+    transparent 0%,
+    #000 15%,
+    #000 65%,
+    transparent 100%
   );
 }
 
 .caustics i {
   position: absolute;
-  inset: -10%;
+  inset: -30%;
 
-  background: url("../img/caustics.png") 0 0 / 460px 460px repeat;
+  background-image: url("../img/caustics.png");
+  background-repeat: repeat;
+  background-size: 700px 700px;
 
-  opacity: .6;
-  animation: caus 26s linear infinite;
+  opacity: 0.35;
+
+  animation: caus 40s linear infinite;
+  will-change: background-position;
 }
 
 .caustics i + i {
-  background-size: 620px 620px;
-  opacity: .4;
-  animation: caus2 34s linear infinite;
+  background-size: 900px 900px;
+  opacity: 0.2;
+  animation: caus2 55s linear infinite;
 }
 
 @keyframes caus {
+  from {
+    background-position: 0 0;
+  }
   to {
-    background-position: 460px 230px;
+    background-position: 700px 350px;
   }
 }
 
 @keyframes caus2 {
+  from {
+    background-position: 0 0;
+  }
   to {
-    background-position: -620px 620px;
+    background-position: -900px 450px;
   }
 }
-
 
 /* =========================
    ACTIVITY
