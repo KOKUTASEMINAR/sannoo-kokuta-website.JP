@@ -315,9 +315,9 @@ body {
   font-size: 20px;
   text-align: left;
 
-  background: rgba(0,0,0,0.15);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 20, 65, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 8px;
 }
 
@@ -342,7 +342,7 @@ body {
   color: #fff;
   text-align: center;
 
-  background: rgba(255,255,255,0.22);
+  background: rgba(5, 20, 65, 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255,255,255,0.2);
@@ -352,7 +352,7 @@ body {
   margin: 0 0 25px;
   padding: 8px;
   font-size: 22px;
-  background: rgba(0,0,0,0.2);
+  background: rgba(0,0,0,0.5);
 }
 
 .about-card ul {
