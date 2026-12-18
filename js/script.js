@@ -1,3 +1,4 @@
+
 /* =========================
    メニュー
 ========================= */
@@ -57,15 +58,10 @@ let progress = 0;
 ========================= */
 
 sections.forEach(section => {
-
   if (section.dataset.bg) {
-
     const img = new Image();
-
     img.src = section.dataset.bg;
-
   }
-
 });
 
 
@@ -79,28 +75,18 @@ window.addEventListener("load", () => {
 
   const first = sections[0];
 
-  /* 最初背景 */
-
   if (first.dataset.bg) {
-
     bg1.style.backgroundImage =
       `url(${first.dataset.bg})`;
-
   }
 
   bg1.classList.add("active");
 
   currentBg = first.dataset.bg || "";
 
-
-  /* 最初section */
-
   first.classList.add("active");
 
   activeSection = first;
-
-
-  /* 初回scroll判定 */
 
   window.dispatchEvent(
     new Event("scroll")
@@ -121,16 +107,14 @@ window.addEventListener("scroll", () => {
     document.getElementById("nav");
 
   if (nav) {
-
     nav.classList.toggle(
       "scrolled",
       window.scrollY > 50
     );
-
   }
 
 
-  /* section判定 */
+  /* セクション判定 */
 
   let closest = null;
 
@@ -139,28 +123,22 @@ window.addEventListener("scroll", () => {
     const rect =
       section.getBoundingClientRect();
 
-    /* 上150px基準 */
-
     if (
       rect.top <= 150 &&
       rect.bottom >= 150
     ) {
-
       closest = section;
-
     }
 
   });
 
 
-  /* section切替 */
+  /* セクション切り替え */
 
   if (closest && closest !== activeSection) {
 
     sections.forEach(section => {
-
       section.classList.remove("active");
-
     });
 
     closest.classList.add("active");
@@ -168,7 +146,7 @@ window.addEventListener("scroll", () => {
     activeSection = closest;
 
 
-    /* 背景 */
+    /* 背景切り替え */
 
     if (currentBg !== closest.dataset.bg) {
 
@@ -196,12 +174,12 @@ window.addEventListener("scroll", () => {
 
 
 /* =========================
-   背景切替
+   背景切り替え
 ========================= */
 
 function changeBg(url) {
 
-  if (!next || !current) return;
+  if (!next || !url) return;
 
   next.style.backgroundImage =
     `url(${url})`;
@@ -230,9 +208,7 @@ function changeBg(url) {
 
 function animate() {
 
-  /* =========================
-     碇
-  ========================= */
+  /* 碇 */
 
   if (anchor) {
 
@@ -244,8 +220,6 @@ function animate() {
     const anchorHeight =
       anchor.offsetHeight;
 
-    /* 一番下 */
-
     const maxMove =
       window.innerHeight
       - baseY
@@ -255,14 +229,8 @@ function animate() {
     const targetY =
       baseY + progress * maxMove;
 
-
-    /* 現在値 */
-
     const currentY =
       parseFloat(anchor.dataset.y || 0);
-
-
-    /* 慣性 */
 
     const nextY =
       currentY +
@@ -276,9 +244,7 @@ function animate() {
   }
 
 
-  /* =========================
-     鎖
-  ========================= */
+  /* 鎖 */
 
   if (chain) {
 
@@ -292,9 +258,6 @@ function animate() {
 
     let currentH =
       parseFloat(chain.dataset.h || 150);
-
-
-    /* 慣性 */
 
     currentH +=
       (targetH - currentH) * 0.1;
@@ -312,7 +275,7 @@ function animate() {
 
 
 /* =========================
-   TOP戻る
+   碇クリックでTOPへ
 ========================= */
 
 if (anchor) {
@@ -329,7 +292,7 @@ if (anchor) {
 }
 
 
-/* 開始 */
+/* アニメーション開始 */
 
 animate();
 
@@ -363,8 +326,113 @@ const activityModalTitle =
 const activityModalImage =
   document.getElementById("activityModalImage");
 
+const activityModalDescription =
+  document.getElementById("activityModalDescription");
+
 const activityModalClose =
   document.getElementById("activityModalClose");
+
+
+function openActivityModal(card) {
+
+  if (!activityModal || !card) return;
+
+  const title =
+    card.querySelector("h2")?.textContent.trim()
+    || "活動紹介";
+
+  const detailImage =
+    card.dataset.detailImage;
+
+  const chestImage =
+    card.querySelector(".activity-image img");
+
+  activityModalTitle.textContent = title;
+
+  if (detailImage) {
+    activityModalImage.src = detailImage;
+  } else if (chestImage) {
+    activityModalImage.src = chestImage.src;
+  }
+
+  activityModalImage.alt = title;
+
+  activityModalDescription.textContent =
+    title + "の活動内容を紹介します。ここに詳しい説明を入力してください。";
+
+  activityModal.classList.add("show");
+  activityModal.setAttribute("aria-hidden", "false");
+
+  document.body.classList.add("modal-open");
+
+}
+
+
+function closeActivityModal() {
+
+  if (!activityModal) return;
+
+  activityModal.classList.remove("show");
+  activityModal.setAttribute("aria-hidden", "true");
+
+  document.body.classList.remove("modal-open");
+
+}
+
+
+/* 宝箱をクリック */
+
+document.querySelectorAll(".activity-card").forEach(card => {
+
+  const trigger =
+    card.querySelector(".activity-image");
+
+  if (!trigger) return;
+
+  trigger.addEventListener("click", () => {
+    openActivityModal(card);
+  });
+
+  trigger.addEventListener("keydown", event => {
+
+    if (
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
+      event.preventDefault();
+      openActivityModal(card);
+    }
+
+  });
+
+});
+
+
+/* ポップアップ閉じるボタン */
+
+if (activityModalClose) {
+
+  activityModalClose.addEventListener(
+    "click",
+    closeActivityModal
+  );
+
+}
+
+
+/* ポップアップ外側をクリック */
+
+if (activityModal) {
+
+  activityModal.addEventListener("click", event => {
+
+    if (event.target === activityModal) {
+      closeActivityModal();
+    }
+
+  });
+
+}
 
 
 /* =========================
@@ -381,145 +449,13 @@ const imageViewerClose =
   document.getElementById("imageViewerClose");
 
 
-/* =========================
-   ポップアップを開く
-========================= */
-
-function openActivityModal(card) {
-
-  if (!activityModal || !card) return;
-
-  const title =
-    card.querySelector("h2")?.textContent.trim()
-    || "活動紹介";
-
-  /* カードに設定した資料画像 */
-
-  const detailImage =
-    card.dataset.detailImage;
-
-  activityModalTitle.textContent = title;
-
-  activityModalImage.src =
-    detailImage || "";
-
-  activityModalImage.alt = title;
-
-  activityModal.classList.add("show");
-
-  activityModal.setAttribute(
-    "aria-hidden",
-    "false"
-  );
-
-  document.body.classList.add("modal-open");
-
-}
-
-
-/* =========================
-   ポップアップを閉じる
-========================= */
-
-function closeActivityModal() {
-
-  if (!activityModal) return;
-
-  activityModal.classList.remove("show");
-
-  activityModal.setAttribute(
-    "aria-hidden",
-    "true"
-  );
-
-  document.body.classList.remove("modal-open");
-
-}
-
-
-/* =========================
-   宝箱クリック
-========================= */
-
-document.querySelectorAll(".activity-card").forEach(card => {
-
-  const trigger =
-    card.querySelector(".activity-image");
-
-  if (!trigger) return;
-
-
-  /* クリック */
-
-  trigger.addEventListener("click", () => {
-
-    openActivityModal(card);
-
-  });
-
-
-  /* キーボード操作 */
-
-  trigger.addEventListener("keydown", event => {
-
-    if (
-      event.key === "Enter" ||
-      event.key === " "
-    ) {
-
-      event.preventDefault();
-
-      openActivityModal(card);
-
-    }
-
-  });
-
-});
-
-
-/* =========================
-   ポップアップ閉じるボタン
-========================= */
-
-if (activityModalClose) {
-
-  activityModalClose.addEventListener(
-    "click",
-    closeActivityModal
-  );
-
-}
-
-
-/* =========================
-   ポップアップ外側クリック
-========================= */
-
-if (activityModal) {
-
-  activityModal.addEventListener("click", event => {
-
-    if (event.target === activityModal) {
-
-      closeActivityModal();
-
-    }
-
-  });
-
-}
-
-
-/* =========================
-   PNGをクリックして拡大
-========================= */
+/* ポップアップ内の画像をクリック */
 
 if (activityModalImage) {
 
   activityModalImage.addEventListener("click", () => {
 
-    if (!activityModalImage.src) return;
+    if (!imageViewer || !imageViewerImage) return;
 
     imageViewerImage.src =
       activityModalImage.src;
@@ -529,14 +465,14 @@ if (activityModalImage) {
 
     imageViewer.classList.add("show");
 
+    imageViewer.setAttribute("aria-hidden", "false");
+
   });
 
 }
 
 
-/* =========================
-   拡大表示を閉じる
-========================= */
+/* 拡大画像を閉じる */
 
 function closeImageViewer() {
 
@@ -544,25 +480,7 @@ function closeImageViewer() {
 
   imageViewer.classList.remove("show");
 
-}
-
-
-/* 拡大画像をクリック */
-
-if (imageViewer) {
-
-  imageViewer.addEventListener("click", event => {
-
-    if (
-      event.target === imageViewer ||
-      event.target === imageViewerImage
-    ) {
-
-      closeImageViewer();
-
-    }
-
-  });
+  imageViewer.setAttribute("aria-hidden", "true");
 
 }
 
@@ -579,23 +497,31 @@ if (imageViewerClose) {
 }
 
 
+/* 拡大画像の外側をクリック */
+
+if (imageViewer) {
+
+  imageViewer.addEventListener("click", event => {
+
+    if (event.target === imageViewer) {
+      closeImageViewer();
+    }
+
+  });
+
+}
+
+
 /* =========================
-   ESCキーで閉じる
+   ESCキー
 ========================= */
 
 document.addEventListener("keydown", event => {
 
   if (event.key === "Escape") {
 
-    if (imageViewer?.classList.contains("show")) {
-
-      closeImageViewer();
-
-    } else {
-
-      closeActivityModal();
-
-    }
+    closeImageViewer();
+    closeActivityModal();
 
   }
 
