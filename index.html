@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOKUTASEMINAR</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div class="opening" id="opening">
+  <svg class="op-svg" viewBox="0 0 1400 300">
+    <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle">
+      KOKUTASEMINAR
+    </text>
+  </svg>
+</div>
+
+<!-- 背景切り替え -->
+<div class="bg active" id="bg1"
+     style="background-image:url('img/bg1.png')"></div>
+<div class="bg" id="bg2"></div>
+
+<!-- 泡 -->
+<div class="bubbles" aria-hidden="true">
+  <i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i>
+  <i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+
+<!-- ナビゲーション -->
+<div class="nav" id="nav">
+  <a class="logo" href="./index.html">KOKUTA</a>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <div class="menu" id="menu">
+    <a href="./information/">INFORMATION</a>
+    <a href="./about/">ABOUT</a>
+    <a href="./contact/">CONTACT</a>
+  </div>
+</div>
+
+<!-- TOP -->
+<section
+  class="section top-section"
+  id="top"
+  data-bg="img/bg1.png"
+>
+  <div class="top-title">
+    <h1>TOP</h1>
+  </div>
+
+  <div class="top-text">
+    <p>
+      ようこそ、コンテンツの航海へ。<br>
+      私たちは、コンテンツマネジメントを研究・実践するゼミです。<br>
+
+      コンテンツを生み出し、その魅力を多くの人へ届けるために、
+      企画・制作・発信というさまざまな航路を進んでいます。<br>
+
+      このWebサイトでは、船や航海をモチーフに、
+      ゼミ生一人ひとりをコンテンツプロデューサーとしての
+      「舵取り役」に見立てました。
+      目的地を目指して航海するように、それぞれが考え、
+      挑戦し、新たなコンテンツの可能性を切り開いていきます。<br>
+
+      画面を操作しながら航路を進み、各コンテンツを巡ることで、
+      私たちの研究や活動を視覚的・体験的に楽しめる構成になっています。<br>
+
+      さあ、私たちと一緒に、新たなコンテンツの航海へ出発しましょう。
+    </p>
+  </div>
+
+  <!-- SCROLL -->
+  <a class="cue" href="#about">SCROLL</a>
+</section>
+
+<!-- ABOUT -->
+<section
+  class="section about-section"
+  id="about"
+  data-bg="img/bg2.png"
+>
+  <!-- 水面の光 -->
+  <div class="caustics" aria-hidden="true">
+    <i></i>
+    <i></i>
+  </div>
+
+  <div class="about-title">
+    <h1>ABOUT</h1>
+  </div>
+
+  <div class="about-subtitle">
+    コンテンツ産業におけるプロデュース・アプローチの研究と実践
+  </div>
+
+  <div class="about-cards">
+
+    <div class="about-card">
+      <h2>研究テーマ</h2>
+      <ul>
+        <li>コンテンツ企画・制作</li>
+        <li>コンテンツビジネス研究</li>
+      </ul>
+    </div>
+
+    <div class="about-card">
+      <h2>ゼミの特徴</h2>
+      <ul>
+        <li>企業との合同プロジェクト</li>
+        <li>業界の現場見学</li>
+      </ul>
+    </div>
+
+    <div class="about-card">
+      <h2>主な活動</h2>
+      <ul>
+        <li>個人テーマの研究</li>
+        <li>外部向けの発表会</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section
+  class="section activity-section"
+  id="activity"
+  data-bg="img/bg3.png"
+>
+  <div class="activity-title">
+    <h1>ACTIVITY</h1>
+  </div>
+
+  <div class="activity-subtitle">
+    様々な活動を通じて、コンテンツ業界への理解を深掘！！
+  </div>
+
+  <div class="activity-cards">
+
+    <!-- 映像プロジェクト -->
+    <div class="activity-card" data-detail-image="img/video-project.png">
+      <h2>映像プロジェクト</h2>
+
+      <div class="activity-image" role="button" tabindex="0" aria-label="映像プロジェクトの詳細を表示">
+        <img src="img/takarabako.png" alt="映像プロジェクト">
+        <small class="open-label">OPEN ›</small>
+      </div>
+    </div>
+
+    <!-- 外部企業 -->
+    <div class="activity-card" data-detail-image="img/external-company.png">
+      <h2>外部企業</h2>
+
+      <div class="activity-image" role="button" tabindex="0" aria-label="外部企業の詳細を表示">
+        <img src="img/takarabako.png" alt="外部企業">
+        <small class="open-label">OPEN ›</small>
+      </div>
+    </div>
+
+    <!-- 内部活動 -->
+    <div class="activity-card" data-detail-image="img/internal-activity.png">
+      <h2>内部活動</h2>
+
+      <div class="activity-image" role="button" tabindex="0" aria-label="内部活動の詳細を表示">
+        <img src="img/takarabako.png" alt="内部活動">
+        <small class="open-label">OPEN ›</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITY 詳細ポップアップ -->
+<div class="activity-modal" id="activityModal" aria-hidden="true">
+  <div class="activity-modal-content"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="activityModalTitle">
+
+    <button class="activity-modal-close"
+            id="activityModalClose"
+            aria-label="閉じる">×</button>
+
+    <h2 id="activityModalTitle">活動名</h2>
+
+    <img id="activityModalImage"
+         class="activity-modal-image"
+         src=""
+         alt="">
+
+    <p id="activityModalDescription">
+      活動の様子や取り組みの内容を紹介します。
+    </p>
+  </div>
+</div>
+
+<!-- PNG拡大表示 -->
+<div class="image-viewer" id="imageViewer" aria-hidden="true">
+  <button class="image-viewer-close"
+          id="imageViewerClose"
+          aria-label="閉じる">×</button>
+
+  <img id="imageViewerImage" src="" alt="">
+</div>
+
+<!-- チェーン -->
+<div class="chain-wrap"></div>
+
+<!-- 碇 -->
+<div class="anchor-wrap" id="anchorWrap">
+  <img
+    src="img/ikari.png"
+    alt=""
+    class="anchor-img"
+  >
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

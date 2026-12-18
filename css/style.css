@@ -1,0 +1,1061 @@
+
+/* =========================
+   基本設定
+========================= */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+
+/* =========================
+   背景
+========================= */
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.2s ease, transform 1.8s ease;
+  z-index: 0;
+  background-color: #000;
+}
+
+.bg.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+
+/* =========================
+   泡
+========================= */
+
+.bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubbles i {
+  position: absolute;
+  bottom: -40px;
+  width: var(--s, 10px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255,255,255,.95),
+    rgba(255,255,255,.25) 40%,
+    rgba(255,255,255,.06) 70%
+  );
+
+  border: 1px solid rgba(255,255,255,.45);
+
+  animation: rise var(--d, 7s) linear infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: .8;
+  }
+
+  50% {
+    transform: translate(14px, -55vh);
+  }
+
+  100% {
+    transform: translate(-8px, -115vh);
+    opacity: 0;
+  }
+}
+
+.bubbles i:nth-child(1)  { left:4%;  --s:14px; --d:6s;   --dl:-1s; }
+.bubbles i:nth-child(2)  { left:9%;  --s:7px;  --d:8s;   --dl:-4s; }
+.bubbles i:nth-child(3)  { left:15%; --s:18px; --d:7s;   --dl:-2s; }
+.bubbles i:nth-child(4)  { left:22%; --s:9px;  --d:9s;   --dl:-6s; }
+.bubbles i:nth-child(5)  { left:28%; --s:12px; --d:6.5s; --dl:-3s; }
+.bubbles i:nth-child(6)  { left:34%; --s:6px;  --d:7.5s; --dl:-5s; }
+.bubbles i:nth-child(7)  { left:41%; --s:16px; --d:8.5s; --dl:-1.5s; }
+.bubbles i:nth-child(8)  { left:47%; --s:8px;  --d:6s;   --dl:-4.5s; }
+.bubbles i:nth-child(9)  { left:53%; --s:20px; --d:9s;   --dl:-2.5s; }
+.bubbles i:nth-child(10) { left:59%; --s:10px; --d:7s;   --dl:-6.5s; }
+.bubbles i:nth-child(11) { left:65%; --s:13px; --d:8s;   --dl:-.5s; }
+.bubbles i:nth-child(12) { left:71%; --s:7px;  --d:6.5s; --dl:-3.5s; }
+.bubbles i:nth-child(13) { left:76%; --s:17px; --d:7.5s; --dl:-5.5s; }
+.bubbles i:nth-child(14) { left:82%; --s:9px;  --d:9.5s; --dl:-2s; }
+.bubbles i:nth-child(15) { left:87%; --s:12px; --d:6s;   --dl:-4s; }
+.bubbles i:nth-child(16) { left:92%; --s:6px;  --d:8s;   --dl:-1s; }
+.bubbles i:nth-child(17) { left:12%; --s:22px; --d:10s;  --dl:-7s; }
+.bubbles i:nth-child(18) { left:63%; --s:24px; --d:11s;  --dl:-8s; }
+
+
+/* =========================
+   ナビゲーション
+========================= */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 40px;
+  box-sizing: border-box;
+
+  z-index: 10000;
+  background: rgba(0,0,0,0.2);
+  backdrop-filter: blur(8px);
+  transition: 0.4s;
+}
+
+.nav.scrolled {
+  background: rgba(0,0,0,0.7);
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 30px;
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 30px;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  opacity: 0.6;
+}
+
+.hamburger {
+  display: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+/* =========================
+   セクション共通
+========================= */
+
+.section {
+  height: 100vh;
+  min-height: 650px;
+
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  padding: 0 70px;
+  box-sizing: border-box;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================
+   見出し共通
+========================= */
+
+.section h1 {
+  margin: 0;
+  font-size: clamp(40px, 3vw, 60px);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  opacity: 0;
+  transform: translateY(60px);
+
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.section.active h1 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================
+   TOP
+========================= */
+
+.top-title {
+  position: absolute;
+  top: 15vh;
+  left: 70px;
+}
+
+.top-text {
+  position: absolute;
+  top: 30vh;
+  left: 70px;
+  width: calc(100% - 140px);
+
+  background: rgba(0,0,0,0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  padding: 20px;
+  box-sizing: border-box;
+  border-radius: 12px;
+}
+
+.top-text p {
+  margin: 0;
+  color: #fff;
+  font-size: 23px;
+  line-height: 2;
+}
+
+
+/* SCROLL */
+
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3em;
+
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+
+  z-index: 5;
+}
+
+.cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 44px;
+  margin: 8px auto 0;
+  background: #fff;
+  transform-origin: top;
+  animation: cue 2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-title {
+  position: absolute;
+  top: 15vh;
+  left: 70px;
+}
+
+.about-subtitle {
+  position: absolute;
+  top: 30vh;
+  left: 70px;
+  width: calc(100% - 140px);
+
+  padding: 10px 15px;
+  box-sizing: border-box;
+
+  color: #fff;
+  font-size: 20px;
+  text-align: left;
+
+  background: rgba(5, 20, 65, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 8px;
+}
+
+.about-cards {
+  position: absolute;
+  top: 38vh;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 80%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.about-card {
+  min-height: 190px;
+  padding: 20px 15px;
+  box-sizing: border-box;
+
+  color: #fff;
+  text-align: center;
+
+  background: rgba(5, 20, 65, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.about-card h2 {
+  margin: 0 0 25px;
+  padding: 8px;
+  font-size: 22px;
+  background: rgba(0,0,0,0.5);
+}
+
+.about-card ul {
+  padding-left: 20px;
+  text-align: left;
+}
+
+.about-card li {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+
+/* =========================
+   ABOUT 水面の光
+========================= */
+
+.caustics {
+  position: fixed;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 0;
+  mix-blend-mode: screen;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 15%,
+    #000 65%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 15%,
+    #000 65%,
+    transparent 100%
+  );
+}
+
+/* ABOUTが表示されている間だけ表示 */
+
+.section.active .caustics {
+  opacity: 0.5;
+  visibility: visible;
+}
+
+.caustics i {
+  position: absolute;
+  inset: -30%;
+
+  background-image: url("../img/caustics.png");
+  background-repeat: repeat;
+  background-size: 700px 700px;
+
+  opacity: 0.35;
+
+  animation: caus 60s linear infinite;
+  will-change: background-position;
+}
+
+.caustics i + i {
+  background-size: 900px 900px;
+  opacity: 0.2;
+
+  animation: caus2 75s linear infinite;
+}
+
+/* 画像1枚分ずつ移動してループ */
+
+@keyframes caus {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 700px 700px;
+  }
+}
+
+@keyframes caus2 {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -900px 900px;
+  }
+}
+
+
+/* =========================
+   ACTIVITY
+========================= */
+
+.activity-title {
+  position: absolute;
+  top: 15vh;
+  left: 70px;
+}
+
+.activity-subtitle {
+  position: absolute;
+  top: 30vh;
+  left: 70px;
+  width: calc(100% - 140px);
+
+  padding: 10px 15px;
+  box-sizing: border-box;
+
+  color: #fff;
+  font-size: 18px;
+  text-align: left;
+
+  background: rgba(5, 20, 65, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 8px;
+}
+
+.activity-cards {
+  position: absolute;
+  top: 40vh;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 80%;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.activity-card {
+  text-align: center;
+}
+
+.activity-card h2 {
+  margin: 0 0 25px;
+  padding: 10px 5px;
+
+  color: #fff;
+  font-size: 22px;
+
+  background: rgba(5, 20, 65, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+
+/* 宝箱画像とOPEN */
+
+.activity-image {
+  width: 100%;
+  height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  cursor: pointer;
+}
+
+.activity-image img {
+  width: auto;
+  max-width: 220px;
+  max-height: 250px;
+  height: auto;
+  object-fit: contain;
+
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+  transition: transform 0.4s ease;
+}
+
+.activity-image img:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.open-label {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .16em;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0,0,0,.7);
+  transition: transform .3s, opacity .3s;
+}
+
+.activity-card:hover .open-label {
+  transform: translateY(4px);
+  opacity: .8;
+}
+
+.activity-image:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+
+/* =========================
+   ACTIVITY ポップアップ
+========================= */
+
+.activity-modal {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  box-sizing: border-box;
+
+  background: rgba(0,0,0,0.8);
+  z-index: 15000;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.activity-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.activity-modal-content {
+  position: relative;
+
+  width: 90%;
+  max-width: 1000px;
+  max-height: 90vh;
+
+  padding: 35px 25px 25px;
+  box-sizing: border-box;
+  overflow: auto;
+
+  background: rgba(20,30,40,0.95);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+
+  text-align: center;
+
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+
+.activity-modal.show .activity-modal-content {
+  transform: translateY(0);
+}
+
+.activity-modal-content h2 {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 24px;
+}
+
+.activity-modal-image {
+  display: block;
+
+  max-width: 100%;
+  max-height: 70vh;
+
+  width: auto;
+  height: auto;
+
+  margin: 0 auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.activity-modal-content p {
+  margin: 20px 0 0;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.activity-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+
+  padding: 0;
+  color: #fff;
+  font-size: 35px;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.activity-modal-close:hover {
+  opacity: .6;
+}
+
+
+/* =========================
+   PNG拡大表示
+========================= */
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px;
+  box-sizing: border-box;
+
+  background: rgba(0,0,0,0.95);
+  z-index: 20000;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  cursor: zoom-out;
+}
+
+.image-viewer.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.image-viewer img {
+  display: block;
+  max-width: 96vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.image-viewer-close {
+  position: absolute;
+  top: 15px;
+  right: 25px;
+
+  color: #fff;
+  font-size: 45px;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.image-viewer-close:hover {
+  opacity: .6;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+
+/* =========================
+   鎖
+========================= */
+
+.chain-wrap {
+  position: fixed;
+  top: 0;
+  right: 30px;
+
+  width: 30px;
+  height: 150px;
+
+  z-index: 9998;
+  pointer-events: none;
+
+  background-image: url("../img/kusari.png");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: top center;
+
+  filter: drop-shadow(0 0 10px rgba(0,0,0,0.4));
+}
+
+
+/* =========================
+   碇
+========================= */
+
+.anchor-wrap {
+  position: fixed;
+  top: 50px;
+  right: 13px;
+
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.anchor-img {
+  width: 60px;
+  height: auto;
+  display: block;
+
+  user-select: none;
+  pointer-events: none;
+
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.45));
+}
+
+
+/* =========================
+   スマホ
+========================= */
+
+@media (max-width:768px) {
+
+  .hamburger {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+
+    flex-direction: column;
+
+    background: rgba(0,0,0,0.9);
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .menu.active {
+    display: flex;
+  }
+
+  .menu a {
+    font-size: 20px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .section {
+    height: auto;
+    min-height: 100vh;
+    padding: 0 20px;
+  }
+
+  /* TOP */
+
+  .top-title {
+    top: 15vh;
+    left: 20px;
+  }
+
+  .top-text {
+    top: 30vh;
+    left: 20px;
+    width: calc(100% - 40px);
+    padding: 15px;
+  }
+
+  .top-text p {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .cue {
+    bottom: 18px;
+  }
+
+  /* ABOUT */
+
+  .about-title {
+    top: 13vh;
+    left: 20px;
+  }
+
+  .about-subtitle {
+    top: 25vh;
+    left: 20px;
+    width: calc(100% - 40px);
+    font-size: 14px;
+  }
+
+  .about-cards {
+    top: 34vh;
+    width: 90%;
+
+    grid-template-columns: 1fr;
+    gap: 15px;
+
+    padding-bottom: 30px;
+  }
+
+  .about-card {
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .about-card h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .about-card ul {
+    margin: 10px 0;
+  }
+
+  .about-card li {
+    font-size: 14px;
+  }
+
+  /* ACTIVITY */
+
+  .activity-title {
+    top: 13vh;
+    left: 20px;
+  }
+
+  .activity-subtitle {
+    top: 25vh;
+    left: 20px;
+    width: calc(100% - 40px);
+    font-size: 14px;
+  }
+
+  .activity-cards {
+    top: 34vh;
+    width: 90%;
+
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    padding-bottom: 40px;
+  }
+
+  .activity-card h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .activity-image {
+    width: 100%;
+    height: 150px;
+    gap: 5px;
+  }
+
+  .activity-image img {
+    max-width: 110px;
+    max-height: 115px;
+  }
+
+  .open-label {
+    font-size: 11px;
+  }
+
+  /* ポップアップ */
+
+  .activity-modal-content {
+    width: 96%;
+    padding: 35px 12px 15px;
+  }
+
+  .activity-modal-content h2 {
+    font-size: 20px;
+  }
+
+  .activity-modal-content p {
+    font-size: 14px;
+  }
+
+  .activity-modal-image {
+    max-width: 100%;
+    max-height: 72vh;
+  }
+
+  .image-viewer {
+    padding: 12px;
+  }
+
+  .image-viewer img {
+    max-width: 98vw;
+    max-height: 90vh;
+  }
+
+  /* 碇・鎖 */
+
+  .anchor-img {
+    width: 54px;
+  }
+
+  .chain-wrap {
+    width: 30px;
+    right: 26.6px;
+  }
+}
+
+
+/* =========================
+   OPENING
+========================= */
+
+.opening {
+  position: fixed;
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    #9adfff,
+    #4da9d6
+  );
+
+  z-index: 20000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.op-svg {
+  width: 90%;
+  max-width: 1400px;
+}
+
+.op-svg text {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+
+  font-size: 120px;
+  font-weight: 700;
+  letter-spacing: 10px;
+  font-family: sans-serif;
+
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+
+  animation:
+    drawText 5s ease forwards,
+    waveOut 3s ease forwards 2s;
+
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
+}
+
+@keyframes drawText {
+  0% {
+    stroke-dashoffset: 3000;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes waveOut {
+  0% {
+    transform: translateY(0) skewX(0deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    transform: translateY(180px) skewX(18deg);
+    opacity: 0;
+    filter: blur(10px);
+  }
+}
+
+.opening.hide {
+  animation: opHide 0.6s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes opHide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
