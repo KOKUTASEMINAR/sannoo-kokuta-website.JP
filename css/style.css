@@ -366,17 +366,24 @@ body {
 }
 
 
-/* ABOUT 水面の光 */
+/* =========================
+   ABOUT 水面の光
+========================= */
 
 .caustics {
-  position: absolute;
+  position: fixed;
   inset: 0;
+
   overflow: hidden;
   pointer-events: none;
+
   z-index: 0;
   mix-blend-mode: screen;
 
-  opacity: 0.5;
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity 0.5s ease, visibility 0.5s ease;
 
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -395,6 +402,13 @@ body {
   );
 }
 
+/* ABOUTが表示されている間だけ表示 */
+
+.section.active .caustics {
+  opacity: 0.5;
+  visibility: visible;
+}
+
 .caustics i {
   position: absolute;
   inset: -30%;
@@ -405,22 +419,26 @@ body {
 
   opacity: 0.35;
 
-  animation: caus 40s linear infinite;
+  animation: caus 60s linear infinite;
   will-change: background-position;
 }
 
 .caustics i + i {
   background-size: 900px 900px;
   opacity: 0.2;
-  animation: caus2 55s linear infinite;
+
+  animation: caus2 75s linear infinite;
 }
+
+/* 画像1枚分ずつ移動してループ */
 
 @keyframes caus {
   from {
     background-position: 0 0;
   }
+
   to {
-    background-position: 700px 350px;
+    background-position: 700px 700px;
   }
 }
 
@@ -428,10 +446,12 @@ body {
   from {
     background-position: 0 0;
   }
+
   to {
-    background-position: -900px 450px;
+    background-position: -900px 900px;
   }
 }
+
 
 /* =========================
    ACTIVITY
@@ -970,6 +990,7 @@ body.modal-open {
   align-items: center;
 
   overflow: hidden;
+  pointer-events: auto;
 }
 
 .op-svg {
@@ -1029,6 +1050,7 @@ body.modal-open {
 
 .opening.hide {
   animation: opHide 0.6s ease forwards;
+  pointer-events: none;
 }
 
 @keyframes opHide {
