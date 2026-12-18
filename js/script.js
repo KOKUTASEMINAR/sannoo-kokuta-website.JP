@@ -301,21 +301,37 @@ animate();
    OPENING
 ========================= */
 
-const opening = document.getElementById("opening");
+const opening =
+  document.getElementById("opening");
 
-if (!sessionStorage.getItem("openingPlayed")) {
+if (opening) {
 
-  // 初回だけOPを表示
-  sessionStorage.setItem("openingPlayed", "true");
+  if (sessionStorage.getItem("openingPlayed")) {
 
-  setTimeout(() => {
-    opening.classList.add("hide");
-  }, 3500);
+    // 再生済みなら完全に非表示
+    opening.style.display = "none";
+    opening.setAttribute("aria-hidden", "true");
 
-} else {
+  } else {
 
-  // 2回目以降はOPを表示しない
-  opening.classList.add("hide");
+    // 初回再生を記録
+    sessionStorage.setItem("openingPlayed", "true");
+
+    // 文字アニメーション終了後にフェードアウト
+    setTimeout(() => {
+
+      opening.classList.add("hide");
+
+      opening.addEventListener("animationend", () => {
+
+        opening.style.display = "none";
+        opening.setAttribute("aria-hidden", "true");
+
+      }, { once: true });
+
+    }, 5000);
+
+  }
 
 }
 
