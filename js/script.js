@@ -1,20 +1,18 @@
 /* =========================
-  メニュー
+   メニュー
 ========================= */
 
 function toggleMenu() {
-
   const menu = document.getElementById("menu");
 
   if (menu) {
     menu.classList.toggle("active");
   }
-
 }
 
 
 /* =========================
-  セクション
+   セクション
 ========================= */
 
 const sections =
@@ -29,7 +27,6 @@ const bg1 =
 const bg2 =
   document.getElementById("bg2");
 
-
 let current = bg1;
 let next = bg2;
 
@@ -38,7 +35,7 @@ let activeSection = null;
 
 
 /* =========================
-  碇・鎖
+   碇・鎖
 ========================= */
 
 const anchor =
@@ -49,14 +46,14 @@ const chain =
 
 
 /* =========================
-  スクロール比率
+   スクロール比率
 ========================= */
 
 let progress = 0;
 
 
 /* =========================
-  画像プリロード
+   画像プリロード
 ========================= */
 
 sections.forEach(section => {
@@ -73,7 +70,7 @@ sections.forEach(section => {
 
 
 /* =========================
-  初期化
+   初期化
 ========================= */
 
 window.addEventListener("load", () => {
@@ -81,7 +78,6 @@ window.addEventListener("load", () => {
   if (!sections.length || !bg1) return;
 
   const first = sections[0];
-
 
   /* 最初背景 */
 
@@ -114,11 +110,10 @@ window.addEventListener("load", () => {
 
 
 /* =========================
-  スクロール
+   スクロール
 ========================= */
 
 window.addEventListener("scroll", () => {
-
 
   /* ナビ */
 
@@ -135,9 +130,7 @@ window.addEventListener("scroll", () => {
   }
 
 
-  /* =========================
-     section判定
-  ========================= */
+  /* section判定 */
 
   let closest = null;
 
@@ -145,7 +138,6 @@ window.addEventListener("scroll", () => {
 
     const rect =
       section.getBoundingClientRect();
-
 
     /* 上150px基準 */
 
@@ -189,9 +181,7 @@ window.addEventListener("scroll", () => {
   }
 
 
-  /* =========================
-     スクロール進行度
-  ========================= */
+  /* スクロール進行度 */
 
   const maxScroll =
     document.documentElement.scrollHeight
@@ -206,12 +196,12 @@ window.addEventListener("scroll", () => {
 
 
 /* =========================
-  背景切替
+   背景切替
 ========================= */
 
 function changeBg(url) {
 
-  if (!next) return;
+  if (!next || !current) return;
 
   next.style.backgroundImage =
     `url(${url})`;
@@ -235,11 +225,10 @@ function changeBg(url) {
 
 
 /* =========================
-  アニメーション
+   アニメーション
 ========================= */
 
 function animate() {
-
 
   /* =========================
      碇
@@ -254,7 +243,6 @@ function animate() {
 
     const anchorHeight =
       anchor.offsetHeight;
-
 
     /* 一番下 */
 
@@ -318,14 +306,13 @@ function animate() {
 
   }
 
-
   requestAnimationFrame(animate);
 
 }
 
 
 /* =========================
-  TOP戻る
+   TOP戻る
 ========================= */
 
 if (anchor) {
@@ -348,7 +335,7 @@ animate();
 
 
 /* =========================
-  OPENING
+   OPENING
 ========================= */
 
 const opening =
@@ -364,14 +351,11 @@ setTimeout(() => {
 
 
 /* =========================
-  ACTIVITY ポップアップ
+   ACTIVITY 詳細ポップアップ
 ========================= */
 
 const activityModal =
   document.getElementById("activityModal");
-
-const activityModalClose =
-  document.getElementById("activityModalClose");
 
 const activityModalTitle =
   document.getElementById("activityModalTitle");
@@ -379,55 +363,47 @@ const activityModalTitle =
 const activityModalImage =
   document.getElementById("activityModalImage");
 
-const activityModalDescription =
-  document.getElementById("activityModalDescription");
+const activityModalClose =
+  document.getElementById("activityModalClose");
 
 
 /* =========================
-  ポップアップを開く
+   PNG拡大表示
+========================= */
+
+const imageViewer =
+  document.getElementById("imageViewer");
+
+const imageViewerImage =
+  document.getElementById("imageViewerImage");
+
+const imageViewerClose =
+  document.getElementById("imageViewerClose");
+
+
+/* =========================
+   ポップアップを開く
 ========================= */
 
 function openActivityModal(card) {
 
-  if (!activityModal) return;
-
-
-  /* 活動名 */
+  if (!activityModal || !card) return;
 
   const title =
-    card.querySelector("h2")?.textContent || "";
+    card.querySelector("h2")?.textContent.trim()
+    || "活動紹介";
 
+  /* カードに設定した資料画像 */
 
-  /* 画像 */
-
-  const image =
-    card.querySelector("img");
-
-
-  /* タイトルを反映 */
+  const detailImage =
+    card.dataset.detailImage;
 
   activityModalTitle.textContent = title;
 
+  activityModalImage.src =
+    detailImage || "";
 
-  /* 画像を反映 */
-
-  if (image) {
-
-    activityModalImage.src = image.src;
-
-    activityModalImage.alt = image.alt;
-
-  }
-
-
-  /* 説明文 */
-
-  activityModalDescription.textContent =
-    title +
-    "の活動内容を紹介します。ここに詳しい説明を入力してください。";
-
-
-  /* ポップアップ表示 */
+  activityModalImage.alt = title;
 
   activityModal.classList.add("show");
 
@@ -436,16 +412,13 @@ function openActivityModal(card) {
     "false"
   );
 
-
-  /* 背景スクロール停止 */
-
   document.body.classList.add("modal-open");
 
 }
 
 
 /* =========================
-  ポップアップを閉じる
+   ポップアップを閉じる
 ========================= */
 
 function closeActivityModal() {
@@ -459,39 +432,35 @@ function closeActivityModal() {
     "true"
   );
 
-
-  /* 背景スクロール再開 */
-
   document.body.classList.remove("modal-open");
 
 }
 
 
 /* =========================
-  宝箱クリック
+   宝箱クリック
 ========================= */
 
-const activityImages =
-  document.querySelectorAll(".activity-image");
+document.querySelectorAll(".activity-card").forEach(card => {
+
+  const trigger =
+    card.querySelector(".activity-image");
+
+  if (!trigger) return;
 
 
-activityImages.forEach(card => {
+  /* クリック */
 
+  trigger.addEventListener("click", () => {
 
-  /* マウスクリック */
-
-  card.addEventListener("click", () => {
-
-    openActivityModal(
-      card.closest(".activity-card")
-    );
+    openActivityModal(card);
 
   });
 
 
-  /* Enter・Spaceキー */
+  /* キーボード操作 */
 
-  card.addEventListener("keydown", event => {
+  trigger.addEventListener("keydown", event => {
 
     if (
       event.key === "Enter" ||
@@ -500,9 +469,7 @@ activityImages.forEach(card => {
 
       event.preventDefault();
 
-      openActivityModal(
-        card.closest(".activity-card")
-      );
+      openActivityModal(card);
 
     }
 
@@ -512,7 +479,7 @@ activityImages.forEach(card => {
 
 
 /* =========================
-  ×ボタンで閉じる
+   ポップアップ閉じるボタン
 ========================= */
 
 if (activityModalClose) {
@@ -526,7 +493,7 @@ if (activityModalClose) {
 
 
 /* =========================
-  背景クリックで閉じる
+   ポップアップ外側クリック
 ========================= */
 
 if (activityModal) {
@@ -545,14 +512,90 @@ if (activityModal) {
 
 
 /* =========================
-  ESCキーで閉じる
+   PNGをクリックして拡大
+========================= */
+
+if (activityModalImage) {
+
+  activityModalImage.addEventListener("click", () => {
+
+    if (!activityModalImage.src) return;
+
+    imageViewerImage.src =
+      activityModalImage.src;
+
+    imageViewerImage.alt =
+      activityModalImage.alt;
+
+    imageViewer.classList.add("show");
+
+  });
+
+}
+
+
+/* =========================
+   拡大表示を閉じる
+========================= */
+
+function closeImageViewer() {
+
+  if (!imageViewer) return;
+
+  imageViewer.classList.remove("show");
+
+}
+
+
+/* 拡大画像をクリック */
+
+if (imageViewer) {
+
+  imageViewer.addEventListener("click", event => {
+
+    if (
+      event.target === imageViewer ||
+      event.target === imageViewerImage
+    ) {
+
+      closeImageViewer();
+
+    }
+
+  });
+
+}
+
+
+/* ×ボタン */
+
+if (imageViewerClose) {
+
+  imageViewerClose.addEventListener(
+    "click",
+    closeImageViewer
+  );
+
+}
+
+
+/* =========================
+   ESCキーで閉じる
 ========================= */
 
 document.addEventListener("keydown", event => {
 
   if (event.key === "Escape") {
 
-    closeActivityModal();
+    if (imageViewer?.classList.contains("show")) {
+
+      closeImageViewer();
+
+    } else {
+
+      closeActivityModal();
+
+    }
 
   }
 
