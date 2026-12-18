@@ -1,3 +1,4 @@
+
 /* =========================
    基本設定
 ========================= */
@@ -6,9 +7,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-
   background: #000;
-
   overflow-x: hidden;
   scroll-behavior: smooth;
 }
@@ -21,18 +20,12 @@ body {
 .bg {
   position: fixed;
   inset: 0;
-
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   opacity: 0;
   transform: scale(1.05);
-
-  transition:
-    opacity 1.2s ease,
-    transform 1.8s ease;
-
+  transition: opacity 1.2s ease, transform 1.8s ease;
   z-index: 0;
   background-color: #000;
 }
@@ -45,6 +38,78 @@ body {
 
 
 /* =========================
+   泡
+========================= */
+
+.bubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bubbles i {
+  position: absolute;
+  bottom: -40px;
+  width: var(--s, 10px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 32% 30%,
+    rgba(255,255,255,.95),
+    rgba(255,255,255,.25) 40%,
+    rgba(255,255,255,.06) 70%
+  );
+
+  border: 1px solid rgba(255,255,255,.45);
+
+  animation: rise var(--d, 7s) linear infinite;
+  animation-delay: var(--dl, 0s);
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: .8;
+  }
+
+  50% {
+    transform: translate(14px, -55vh);
+  }
+
+  100% {
+    transform: translate(-8px, -115vh);
+    opacity: 0;
+  }
+}
+
+.bubbles i:nth-child(1)  { left:4%;  --s:14px; --d:6s;   --dl:-1s; }
+.bubbles i:nth-child(2)  { left:9%;  --s:7px;  --d:8s;   --dl:-4s; }
+.bubbles i:nth-child(3)  { left:15%; --s:18px; --d:7s;   --dl:-2s; }
+.bubbles i:nth-child(4)  { left:22%; --s:9px;  --d:9s;   --dl:-6s; }
+.bubbles i:nth-child(5)  { left:28%; --s:12px; --d:6.5s; --dl:-3s; }
+.bubbles i:nth-child(6)  { left:34%; --s:6px;  --d:7.5s; --dl:-5s; }
+.bubbles i:nth-child(7)  { left:41%; --s:16px; --d:8.5s; --dl:-1.5s; }
+.bubbles i:nth-child(8)  { left:47%; --s:8px;  --d:6s;   --dl:-4.5s; }
+.bubbles i:nth-child(9)  { left:53%; --s:20px; --d:9s;   --dl:-2.5s; }
+.bubbles i:nth-child(10) { left:59%; --s:10px; --d:7s;   --dl:-6.5s; }
+.bubbles i:nth-child(11) { left:65%; --s:13px; --d:8s;   --dl:-.5s; }
+.bubbles i:nth-child(12) { left:71%; --s:7px;  --d:6.5s; --dl:-3.5s; }
+.bubbles i:nth-child(13) { left:76%; --s:17px; --d:7.5s; --dl:-5.5s; }
+.bubbles i:nth-child(14) { left:82%; --s:9px;  --d:9.5s; --dl:-2s; }
+.bubbles i:nth-child(15) { left:87%; --s:12px; --d:6s;   --dl:-4s; }
+.bubbles i:nth-child(16) { left:92%; --s:6px;  --d:8s;   --dl:-1s; }
+.bubbles i:nth-child(17) { left:12%; --s:22px; --d:10s;  --dl:-7s; }
+.bubbles i:nth-child(18) { left:63%; --s:24px; --d:11s;  --dl:-8s; }
+
+
+/* =========================
    ナビゲーション
 ========================= */
 
@@ -52,7 +117,6 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-
   width: 100%;
   height: 60px;
 
@@ -64,21 +128,18 @@ body {
   box-sizing: border-box;
 
   z-index: 10000;
-
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0,0,0,0.2);
   backdrop-filter: blur(8px);
-
   transition: 0.4s;
 }
 
 .nav.scrolled {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0,0,0,0.7);
 }
 
 .logo {
   color: #fff;
   text-decoration: none;
-
   font-weight: 700;
   font-size: 30px;
 }
@@ -91,10 +152,8 @@ body {
 .menu a {
   color: #fff;
   text-decoration: none;
-
   font-weight: 700;
   font-size: 30px;
-
   transition: 0.3s;
 }
 
@@ -104,10 +163,8 @@ body {
 
 .hamburger {
   display: none;
-
   color: #fff;
   font-size: 22px;
-
   cursor: pointer;
 }
 
@@ -138,9 +195,7 @@ body {
 
 .section h1 {
   margin: 0;
-
   font-size: clamp(40px, 3vw, 60px);
-
   color: #fff;
   font-weight: 700;
   letter-spacing: 2px;
@@ -148,9 +203,7 @@ body {
   opacity: 0;
   transform: translateY(60px);
 
-  transition:
-    opacity 1s ease,
-    transform 1s ease;
+  transition: opacity 1s ease, transform 1s ease;
 }
 
 .section.active h1 {
@@ -165,36 +218,77 @@ body {
 
 .top-title {
   position: absolute;
-
   top: 15vh;
   left: 70px;
 }
 
 .top-text {
   position: absolute;
-
   top: 30vh;
   left: 70px;
-
   width: calc(100% - 140px);
 
-  background: rgba(0, 0, 0, 0.15);
-
+  background: rgba(0,0,0,0.15);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 
   padding: 20px;
   box-sizing: border-box;
-
   border-radius: 12px;
 }
 
 .top-text p {
   margin: 0;
-
   color: #fff;
   font-size: 23px;
   line-height: 2;
+}
+
+
+/* SCROLL */
+
+.cue {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3em;
+
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 0 1px 6px rgba(0,0,0,.6);
+
+  z-index: 5;
+}
+
+.cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 44px;
+  margin: 8px auto 0;
+  background: #fff;
+  transform-origin: top;
+  animation: cue 2s ease-in-out infinite;
+}
+
+@keyframes cue {
+  0% {
+    transform: scaleY(0);
+  }
+
+  50% {
+    transform: scaleY(1);
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
 }
 
 
@@ -202,24 +296,16 @@ body {
    ABOUT
 ========================= */
 
-/* 見出し */
-
 .about-title {
   position: absolute;
-
   top: 15vh;
   left: 70px;
 }
 
-
-/* 紹介文 */
-
 .about-subtitle {
   position: absolute;
-
   top: 30vh;
   left: 70px;
-
   width: calc(100% - 140px);
 
   padding: 10px 15px;
@@ -229,67 +315,45 @@ body {
   font-size: 20px;
   text-align: left;
 
-  background: rgba(0, 0, 0, 0.15);
-
+  background: rgba(0,0,0,0.15);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-
   border-radius: 8px;
 }
 
-
-/* 3つのパネル */
-
 .about-cards {
   position: absolute;
-
   top: 38vh;
   left: 50%;
-
   transform: translateX(-50%);
 
   width: 80%;
 
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-
   gap: 30px;
 }
 
-
-/* パネル本体 */
-
 .about-card {
   min-height: 190px;
-
   padding: 20px 15px;
   box-sizing: border-box;
 
   color: #fff;
   text-align: center;
 
-  background: rgba(255, 255, 255, 0.22);
-
+  background: rgba(255,255,255,0.22);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255,255,255,0.2);
 }
-
-
-/* パネル見出し */
 
 .about-card h2 {
   margin: 0 0 25px;
   padding: 8px;
-
   font-size: 22px;
-
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0,0,0,0.2);
 }
-
-
-/* パネル文章 */
 
 .about-card ul {
   padding-left: 20px;
@@ -302,28 +366,71 @@ body {
 }
 
 
+/* ABOUT 水面の光 */
+
+.caustics {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+
+  -webkit-mask-image: linear-gradient(
+    #000 0%,
+    rgba(0,0,0,.55) 45%,
+    transparent 85%
+  );
+
+  mask-image: linear-gradient(
+    #000 0%,
+    rgba(0,0,0,.55) 45%,
+    transparent 85%
+  );
+}
+
+.caustics i {
+  position: absolute;
+  inset: -10%;
+
+  background: url("../img/caustics.png") 0 0 / 460px 460px repeat;
+
+  opacity: .6;
+  animation: caus 26s linear infinite;
+}
+
+.caustics i + i {
+  background-size: 620px 620px;
+  opacity: .4;
+  animation: caus2 34s linear infinite;
+}
+
+@keyframes caus {
+  to {
+    background-position: 460px 230px;
+  }
+}
+
+@keyframes caus2 {
+  to {
+    background-position: -620px 620px;
+  }
+}
+
+
 /* =========================
    ACTIVITY
 ========================= */
 
-/* 見出し */
-
 .activity-title {
   position: absolute;
-
   top: 15vh;
   left: 70px;
 }
 
-
-/* 紹介文 */
-
 .activity-subtitle {
   position: absolute;
-
   top: 30vh;
   left: 70px;
-
   width: calc(100% - 140px);
 
   padding: 10px 15px;
@@ -333,69 +440,54 @@ body {
   font-size: 18px;
   text-align: left;
 
-  background: rgba(0, 0, 0, 0.15);
-
+  background: rgba(0,0,0,0.15);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-
   border-radius: 8px;
 }
 
-
-/* 3つの活動 */
-
 .activity-cards {
   position: absolute;
-
   top: 36vh;
   left: 50%;
-
   transform: translateX(-50%);
 
   width: 80%;
 
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-
   gap: 30px;
 }
-
-
-/* 活動カード */
 
 .activity-card {
   text-align: center;
 }
 
-
-/* 活動名 */
-
 .activity-card h2 {
   margin: 0 0 25px;
-
   padding: 10px 5px;
 
   color: #fff;
   font-size: 22px;
 
-  background: rgba(255, 255, 255, 0.18);
-
+  background: rgba(255,255,255,0.18);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255,255,255,0.15);
 }
 
 
-/* 宝箱画像の配置 */
+/* 宝箱画像とOPEN */
 
 .activity-image {
   width: 100%;
   height: 300px;
 
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 10px;
 
   cursor: pointer;
 }
@@ -404,15 +496,34 @@ body {
   width: auto;
   max-width: 220px;
   max-height: 250px;
-
   height: auto;
   object-fit: contain;
 
+  filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
   transition: transform 0.4s ease;
 }
 
 .activity-image img:hover {
   transform: translateY(-10px) scale(1.05);
+}
+
+.open-label {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: .16em;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0,0,0,.7);
+  transition: transform .3s, opacity .3s;
+}
+
+.activity-card:hover .open-label {
+  transform: translateY(4px);
+  opacity: .8;
+}
+
+.activity-image:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
 }
 
 
@@ -431,25 +542,19 @@ body {
   padding: 20px;
   box-sizing: border-box;
 
-  background: rgba(0, 0, 0, 0.8);
-
+  background: rgba(0,0,0,0.8);
   z-index: 15000;
 
   opacity: 0;
   visibility: hidden;
 
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .activity-modal.show {
   opacity: 1;
   visibility: visible;
 }
-
-
-/* ポップアップ本体 */
 
 .activity-modal-content {
   position: relative;
@@ -460,12 +565,10 @@ body {
 
   padding: 35px 25px 25px;
   box-sizing: border-box;
-
   overflow: auto;
 
-  background: rgba(20, 30, 40, 0.95);
-
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20,30,40,0.95);
+  border: 1px solid rgba(255,255,255,0.25);
   border-radius: 12px;
 
   text-align: center;
@@ -478,18 +581,11 @@ body {
   transform: translateY(0);
 }
 
-
-/* ポップアップ見出し */
-
 .activity-modal-content h2 {
   margin: 0 0 20px;
-
   color: #fff;
   font-size: 24px;
 }
-
-
-/* ポップアップ内のPNG */
 
 .activity-modal-image {
   display: block;
@@ -501,36 +597,35 @@ body {
   height: auto;
 
   margin: 0 auto;
-
   object-fit: contain;
-
   cursor: zoom-in;
 }
 
-
-/* 閉じるボタン */
+.activity-modal-content p {
+  margin: 20px 0 0;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.9;
+  text-align: left;
+}
 
 .activity-modal-close {
   position: absolute;
-
   top: 8px;
   right: 15px;
 
   padding: 0;
-
   color: #fff;
   font-size: 35px;
 
   background: none;
   border: none;
-
   cursor: pointer;
-
   z-index: 2;
 }
 
 .activity-modal-close:hover {
-  opacity: 0.6;
+  opacity: .6;
 }
 
 
@@ -549,17 +644,13 @@ body {
   padding: 30px;
   box-sizing: border-box;
 
-  background: rgba(0, 0, 0, 0.95);
-
+  background: rgba(0,0,0,0.95);
   z-index: 20000;
 
   opacity: 0;
   visibility: hidden;
 
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
-
+  transition: opacity 0.3s ease, visibility 0.3s ease;
   cursor: zoom-out;
 }
 
@@ -568,29 +659,18 @@ body {
   visibility: visible;
 }
 
-
-/* 拡大画像 */
-
 .image-viewer img {
   display: block;
-
   max-width: 96vw;
   max-height: 92vh;
-
   width: auto;
   height: auto;
-
   object-fit: contain;
-
   cursor: zoom-out;
 }
 
-
-/* 拡大表示の閉じるボタン */
-
 .image-viewer-close {
   position: absolute;
-
   top: 15px;
   right: 25px;
 
@@ -599,17 +679,13 @@ body {
 
   background: none;
   border: none;
-
   cursor: pointer;
   z-index: 1;
 }
 
 .image-viewer-close:hover {
-  opacity: 0.6;
+  opacity: .6;
 }
-
-
-/* ポップアップ表示中は背景をスクロールさせない */
 
 body.modal-open {
   overflow: hidden;
@@ -622,7 +698,6 @@ body.modal-open {
 
 .chain-wrap {
   position: fixed;
-
   top: 0;
   right: 30px;
 
@@ -630,7 +705,6 @@ body.modal-open {
   height: 150px;
 
   z-index: 9998;
-
   pointer-events: none;
 
   background-image: url("../img/kusari.png");
@@ -638,7 +712,7 @@ body.modal-open {
   background-size: 100% auto;
   background-position: top center;
 
-  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 0 10px rgba(0,0,0,0.4));
 }
 
 
@@ -648,25 +722,22 @@ body.modal-open {
 
 .anchor-wrap {
   position: fixed;
-
   top: 50px;
   right: 13px;
 
   z-index: 9999;
-
   cursor: pointer;
 }
 
 .anchor-img {
   width: 60px;
   height: auto;
-
   display: block;
 
   user-select: none;
   pointer-events: none;
 
-  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.45));
 }
 
 
@@ -674,7 +745,7 @@ body.modal-open {
    スマホ
 ========================= */
 
-@media (max-width: 768px) {
+@media (max-width:768px) {
 
   .hamburger {
     display: block;
@@ -682,16 +753,13 @@ body.modal-open {
 
   .menu {
     display: none;
-
     position: absolute;
-
     top: 60px;
     right: 20px;
 
     flex-direction: column;
 
-    background: rgba(0, 0, 0, 0.9);
-
+    background: rgba(0,0,0,0.9);
     padding: 15px;
     border-radius: 10px;
   }
@@ -708,16 +776,11 @@ body.modal-open {
     font-size: 24px;
   }
 
-
-  /* セクション共通 */
-
   .section {
     height: auto;
     min-height: 100vh;
-
     padding: 0 20px;
   }
-
 
   /* TOP */
 
@@ -729,9 +792,7 @@ body.modal-open {
   .top-text {
     top: 30vh;
     left: 20px;
-
     width: calc(100% - 40px);
-
     padding: 15px;
   }
 
@@ -740,6 +801,9 @@ body.modal-open {
     line-height: 1.8;
   }
 
+  .cue {
+    bottom: 18px;
+  }
 
   /* ABOUT */
 
@@ -751,15 +815,12 @@ body.modal-open {
   .about-subtitle {
     top: 25vh;
     left: 20px;
-
     width: calc(100% - 40px);
-
     font-size: 14px;
   }
 
   .about-cards {
     top: 34vh;
-
     width: 90%;
 
     grid-template-columns: 1fr;
@@ -786,7 +847,6 @@ body.modal-open {
     font-size: 14px;
   }
 
-
   /* ACTIVITY */
 
   .activity-title {
@@ -797,15 +857,12 @@ body.modal-open {
   .activity-subtitle {
     top: 25vh;
     left: 20px;
-
     width: calc(100% - 40px);
-
     font-size: 14px;
   }
 
   .activity-cards {
     top: 34vh;
-
     width: 90%;
 
     grid-template-columns: 1fr;
@@ -822,12 +879,17 @@ body.modal-open {
   .activity-image {
     width: 100%;
     height: 150px;
+    gap: 5px;
   }
 
   .activity-image img {
     max-width: 110px;
+    max-height: 115px;
   }
 
+  .open-label {
+    font-size: 11px;
+  }
 
   /* ポップアップ */
 
@@ -838,6 +900,10 @@ body.modal-open {
 
   .activity-modal-content h2 {
     font-size: 20px;
+  }
+
+  .activity-modal-content p {
+    font-size: 14px;
   }
 
   .activity-modal-image {
@@ -854,7 +920,6 @@ body.modal-open {
     max-height: 90vh;
   }
 
-
   /* 碇・鎖 */
 
   .anchor-img {
@@ -865,7 +930,6 @@ body.modal-open {
     width: 30px;
     right: 26.6px;
   }
-
 }
 
 
@@ -877,12 +941,11 @@ body.modal-open {
   position: fixed;
   inset: 0;
 
-  background:
-    linear-gradient(
-      to bottom,
-      #9adfff,
-      #4da9d6
-    );
+  background: linear-gradient(
+    to bottom,
+    #9adfff,
+    #4da9d6
+  );
 
   z-index: 20000;
 
@@ -893,28 +956,19 @@ body.modal-open {
   overflow: hidden;
 }
 
-
-/* SVG */
-
 .op-svg {
   width: 90%;
   max-width: 1400px;
 }
 
-
-/* 文字 */
-
 .op-svg text {
   fill: none;
-
   stroke: #ffffff;
   stroke-width: 2;
 
   font-size: 120px;
-
   font-weight: 700;
   letter-spacing: 10px;
-
   font-family: sans-serif;
 
   stroke-dasharray: 3000;
@@ -924,17 +978,10 @@ body.modal-open {
     drawText 5s ease forwards,
     waveOut 3s ease forwards 2s;
 
-  filter:
-    drop-shadow(
-      0 0 8px rgba(255, 255, 255, 0.5)
-    );
+  filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));
 }
 
-
-/* 描画 */
-
 @keyframes drawText {
-
   0% {
     stroke-dashoffset: 3000;
     opacity: 0;
@@ -948,47 +995,29 @@ body.modal-open {
     stroke-dashoffset: 0;
     opacity: 1;
   }
-
 }
 
-
-/* 波みたいに下へ */
-
 @keyframes waveOut {
-
   0% {
-    transform:
-      translateY(0)
-      skewX(0deg);
-
+    transform: translateY(0) skewX(0deg);
     opacity: 1;
     filter: blur(0);
   }
 
   100% {
-    transform:
-      translateY(180px)
-      skewX(18deg);
-
+    transform: translateY(180px) skewX(18deg);
     opacity: 0;
     filter: blur(10px);
   }
-
 }
 
-
-/* OP消える */
-
 .opening.hide {
-  animation:
-    opHide 0.6s ease forwards;
+  animation: opHide 0.6s ease forwards;
 }
 
 @keyframes opHide {
-
   to {
     opacity: 0;
     visibility: hidden;
   }
-
 }
